@@ -1,0 +1,48 @@
+name: Translate
+
+on:
+  push:
+    paths:
+      - "content/content.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cache translations
+        uses: actions/cache@v4
+        with:
+          path: .cache/translations
+          key: ${{ hashFiles('content/content.md') }}
+
+      - name: Translate content
+        run: python scripts/translate.py --source content/content.md --target content/content.en.md
+        env:
+          AZURE_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
+          AZURE_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
+          AZURE_ENDPOINT: https://api.cognitive.microsofttranslator.com
+
+      - name: Commit translated file
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- content/content.en.md
+          if git diff --cached --quiet -- content/content.en.md; then
+            echo "content/content.en.md unchanged"
+          else
+            git commit -m "chore: auto-translate en from zh"
+            git push
+          fi
