@@ -40,7 +40,7 @@ GitHub Actions 自动触发（CI/CD）
 ```
 
 **面试一句话总结：**
-> "这是一个 Next.js 静态网站，通过 GitHub Actions 实现自动化构建和部署到 GitHub Pages，同时集成了 Docker 容器化、Terraform IaC 和多层安全扫描，展示完整的 DevOps 工程实践。"
+> "这是一个 Next.js 静态网站，通过 GitHub Actions 实现自动化构建和部署到 GitHub Pages，同时用 Docker 多阶段构建。仓库包含一个 Terraform 模块，用于可选的 Cloudflare DNS / 自定义域名（尚未 apply）。安全扫描是 CodeQL、npm audit 和 Trivy。"
 
 ---
 
@@ -310,8 +310,8 @@ docker run -p 8080:80 yigang666
 ### 是什么
 Terraform 是基础设施即代码（Infrastructure as Code，IaC）工具。用代码描述你的云资源（DNS 记录、服务器、数据库等），Terraform 负责创建和管理它们。
 
-### 这个项目用 Terraform 管理什么
-管理 **Cloudflare DNS 记录**：
+### 这个项目里的 Terraform 模块
+仓库包含一个 Terraform 模块，用于可选的 Cloudflare DNS / 自定义域名（尚未 apply）。它还没有应用到线上，不要说成基础设施已经由 Terraform 管理。模块描述的是 **Cloudflare DNS 记录**：
 
 ```hcl
 # terraform/cloudflare_dns.tf
@@ -337,7 +337,7 @@ terraform destroy  # 销毁所有资源
 ```
 
 ### 面试怎么说
-> "Terraform 管理 Cloudflare 的 DNS CNAME 记录，把自定义域名指向 GitHub Pages。IaC 的好处是 DNS 配置版本化、可审计、可重现，避免了手动操作云控制台带来的配置漂移（configuration drift）问题。"
+> "仓库包含一个 Terraform 模块，用于可选的 Cloudflare DNS / 自定义域名（尚未 apply）。不要说成 DNS 已经由 Terraform 管起来了。"
 
 ---
 
@@ -346,7 +346,7 @@ terraform destroy  # 销毁所有资源
 ### Dependabot — 依赖漏洞自动修复
 - GitHub 内置功能，自动扫描 `package.json` 里的依赖有没有已知漏洞
 - 发现漏洞时自动创建 Pull Request 更新依赖版本
-- 配置文件：`.github/dependabot.yml`
+- 本仓库没有 `.github/dependabot.yml`，Dependabot 未启用
 
 ### CodeQL — 静态代码分析
 - GitHub 的代码安全扫描工具，分析源代码找安全漏洞（SQL 注入、XSS 等）
@@ -364,7 +364,7 @@ Trivy        → Docker 镜像里的 OS 和运行时漏洞
 ```
 
 ### 面试怎么说
-> "项目实现了三层安全扫描：Dependabot 自动监控 npm 依赖的 CVE 并创建修复 PR；CodeQL 对 TypeScript 代码做静态分析，检测 XSS、注入等漏洞；Trivy 扫描 Docker 镜像的 OS 层漏洞。这符合 DevSecOps 的 'shift-left' 理念——在开发阶段就发现安全问题，而不是上线后。"
+> "安全扫描是 CodeQL 对 TypeScript 做静态分析，npm audit 检查依赖，Trivy 扫描 Docker 镜像。仓库没有 Dependabot 配置，不要说 Dependabot 已启用。"
 
 ---
 
@@ -403,13 +403,13 @@ const data = await response.json();
 ## 12. 面试常见问题汇总
 
 ### Q: 介绍一下这个项目
-> "这是我的个人 DevOps 作品集网站。前端用 Next.js（静态导出模式）+ React + TailwindCSS，界面模拟 Linux 终端风格。通过 GitHub Actions 实现 CI/CD 自动化：每次提交自动构建并部署到 GitHub Pages。项目集成了 Terraform 管理 Cloudflare DNS，以及 Dependabot、CodeQL、Trivy 三层安全扫描，体现了完整的 DevOps 工程实践。"
+> "这是我的个人作品集网站。前端用 Next.js（静态导出模式）+ React + TailwindCSS。通过 GitHub Actions 拆成 Build 和 Deploy，自动构建并部署到 GitHub Pages。仓库包含一个 Terraform 模块，用于可选的 Cloudflare DNS / 自定义域名（尚未 apply）。安全扫描是 CodeQL、npm audit 和 Trivy，没有启用 Dependabot。"
 
 ### Q: 什么是 CI/CD，你是怎么实现的？
 > "CI 是持续集成：每次提交代码，自动运行构建和测试，及早发现问题。CD 是持续部署：构建成功后自动部署，减少人工操作。我用 GitHub Actions 实现了三条流水线：build（构建验证）、deploy-pages（自动部署到 GitHub Pages）、security-scan（安全扫描）。"
 
 ### Q: 什么是 IaC（基础设施即代码）？
-> "用代码而不是手动操作来管理基础设施。好处是：可版本控制、可重现、可审计、减少人为错误。项目用 Terraform 管理 Cloudflare DNS 记录，DNS 配置存在 Git 里，有变更可以 review 后再 apply。"
+> "用代码而不是手动操作来描述基础设施。好处是：可版本控制、可重现、可审计、减少人为错误。本仓库包含一个 Terraform 模块，用于可选的 Cloudflare DNS / 自定义域名（尚未 apply）。"
 
 ### Q: Docker 多阶段构建的好处？
 > "分离构建环境和运行环境。第一阶段安装所有构建工具和依赖来编译代码；第二阶段只包含运行所需的最小内容。最终镜像不含源代码、node_modules、构建工具，体积小、攻击面小、安全性更高。"

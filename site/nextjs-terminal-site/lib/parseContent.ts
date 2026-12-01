@@ -12,9 +12,12 @@ export interface AboutData {
   company: string;
   bio: string;
   bio_zh: string;
+  tagline: string;
+  tagline_zh: string;
   focus: string[];
   focus_zh: string[];
   technologies: string[];
+  technologies_zh: string[];
 }
 
 export interface ContactData {
@@ -50,14 +53,16 @@ export interface ResumeSection {
   education: EducationEntry[];
   skills: {
     technical: string[];
+    technical_zh: string[];
     certifications: Certification[];
     languages: string[];
+    languages_zh: string[];
   };
 }
 
 export interface ProjectData {
   name: string;
-  status: 'LIVE' | 'INTERNAL';
+  status: 'LIVE' | 'SOURCE' | 'INTERNAL';
   url: string | null;
   description: string;
   description_zh: string;
@@ -157,9 +162,12 @@ function parseAbout(lines: string[]): AboutData {
     company: getValue(lines, 'company'),
     bio: getValue(lines, 'bio'),
     bio_zh: getValue(lines, 'bio_zh'),
+    tagline: getValue(lines, 'tagline'),
+    tagline_zh: getValue(lines, 'tagline_zh'),
     focus: getBullets(sub['focus'] ?? []),
     focus_zh: getBullets(sub['focus_zh'] ?? []),
     technologies: getBullets(sub['technologies'] ?? []),
+    technologies_zh: getBullets(sub['technologies_zh'] ?? []),
   };
 }
 
@@ -200,8 +208,10 @@ function parseResume(lines: string[]): ResumeSection {
   const skillSections = splitBySections(sub['skills'] ?? [], 4);
   const skills = {
     technical: getBullets(skillSections['technical'] ?? []),
+    technical_zh: getBullets(skillSections['technical_zh'] ?? []),
     certifications: getCertifications(skillSections['certifications'] ?? []),
     languages: getBullets(skillSections['languages'] ?? []),
+    languages_zh: getBullets(skillSections['languages_zh'] ?? []),
   };
 
   return { experience, education, skills };
@@ -214,7 +224,7 @@ function parseProjects(lines: string[]): ProjectData[] {
     const techVal = getValue(el, 'tech');
     return {
       name,
-      status: (getValue(el, 'status') as 'LIVE' | 'INTERNAL') || 'INTERNAL',
+      status: (getValue(el, 'status') as ProjectData['status']) || 'INTERNAL',
       url: urlVal || null,
       description: getValue(el, 'description'),
       description_zh: getValue(el, 'description_zh'),

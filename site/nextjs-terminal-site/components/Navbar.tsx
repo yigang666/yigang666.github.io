@@ -23,6 +23,7 @@ export default function Navbar() {
     <div className="flex items-center gap-2">
       <button
         onClick={() => setLang('en')}
+        aria-pressed={lang === 'en'}
         className={`text-[13px] font-medium transition-colors px-1 ${
           lang === 'en' ? 'text-[#19c37d]' : 'text-[#555] hover:text-[#a0a0a0]'
         }`}
@@ -32,6 +33,7 @@ export default function Navbar() {
       <span className="text-[#333] text-xs">·</span>
       <button
         onClick={() => setLang('zh')}
+        aria-pressed={lang === 'zh'}
         className={`text-[13px] font-medium transition-colors px-1 ${
           lang === 'zh' ? 'text-[#19c37d]' : 'text-[#555] hover:text-[#a0a0a0]'
         }`}

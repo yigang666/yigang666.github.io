@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { createContext, useContext, useState, useLayoutEffect, type ReactNode } from 'react';
 
 export type Lang = 'en' | 'zh';
 
@@ -12,16 +12,40 @@ export const LangContext = createContext<LangContextValue>({
   setLang: () => {},
 });
 
+function readStoredLang(): Lang {
+  try {
+    const stored = localStorage.getItem('lang');
+    if (stored === 'en' || stored === 'zh') return stored;
+  } catch {
+    /* private mode or blocked storage */
+  }
+  return 'en';
+}
+
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>('en');
+  const [ready, setReady] = useState(false);
 
-  useEffect(() => {
-    const stored = localStorage.getItem('lang') as Lang | null;
-    if (stored === 'en' || stored === 'zh') setLangState(stored);
+  useLayoutEffect(() => {
+    const next = readStoredLang();
+    document.documentElement.lang = next;
+    setLangState(next);
+    setReady(true);
   }, []);
 
+  useLayoutEffect(() => {
+    if (!ready) return;
+    document.documentElement.lang = lang;
+    document.documentElement.classList.add('lang-ready');
+  }, [ready, lang]);
+
   const setLang = (l: Lang) => {
-    localStorage.setItem('lang', l);
+    try {
+      localStorage.setItem('lang', l);
+    } catch {
+      /* private mode or blocked storage */
+    }
+    document.documentElement.lang = l;
     setLangState(l);
   };
 
@@ -65,7 +89,7 @@ export const t = {
     },
     projects: {
       title: 'Projects',
-      subtitle: 'A selection of professional and personal work. Internal projects are proprietary.',
+      subtitle: 'Public repositories I can link to.',
       github: 'View on GitHub',
       proprietary: 'Proprietary · Not public',
     },
@@ -77,8 +101,7 @@ export const t = {
     },
     contact: {
       title: 'Contact',
-      subtitle:
-        'Open to opportunities and conversations about DevOps, infrastructure, and engineering. Best reached via email or LinkedIn.',
+      subtitle: 'Open to junior Cloud, Infrastructure and DevOps roles in Singapore.',
       cta: 'Send an Email',
       email: 'Email',
       phone: 'Phone',
@@ -110,7 +133,7 @@ export const t = {
     },
     projects: {
       title: '项目',
-      subtitle: '部分专业和个人项目展示，内部项目属保密项目。',
+      subtitle: '可以公开查看的代码仓库。',
       github: '在 GitHub 查看',
       proprietary: '保密项目 · 不公开',
     },
@@ -122,8 +145,7 @@ export const t = {
     },
     contact: {
       title: '联系我',
-      subtitle:
-        '欢迎就 DevOps、基础设施和工程话题交流探讨，邮件或 LinkedIn 优先。',
+      subtitle: '正在寻找新加坡的初级云、基础设施与 DevOps 岗位。',
       cta: '发送邮件',
       email: '邮箱',
       phone: '电话',

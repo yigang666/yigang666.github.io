@@ -17,6 +17,10 @@
     --dim: #555555;
   }
 
+  html:not(.lang-ready) body {
+    visibility: hidden;
+  }
+
   html, body {
     background: var(--bg);
     color: var(--text);

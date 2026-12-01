@@ -1,6 +1,6 @@
 ---
 title: 为 Java 微服务配置 Dynatrace APM
-date: 2024-11-15
+date: 2026-11-24
 ---
 
 给 Java 微服务上监控，最省事的办法是让 Dynatrace 的 OneAgent 自动发现。装好 Agent 之后不用改代码，服务、调用链、JVM 指标基本都能直接看到。这篇记录从安装到告警的完整做法。

@@ -37,7 +37,11 @@ const Projects: NextPage<ProjectsPageProps> = ({ projects }) => {
                       ? 'text-[#19c37d] border border-[#19c37d]/30 bg-[#19c37d]/5'
                       : 'text-[#555] border border-[#222]'
                   }`}>
-                    {project.status === 'LIVE' ? 'LIVE' : (lang === 'zh' ? '内部' : 'INTERNAL')}
+                    {project.status === 'LIVE'
+                      ? 'LIVE'
+                      : project.status === 'SOURCE'
+                        ? (lang === 'zh' ? '源码' : 'SOURCE')
+                        : (lang === 'zh' ? '内部' : 'INTERNAL')}
                   </span>
                 </div>
 

@@ -22,7 +22,7 @@ A bilingual (EN/ZH) personal portfolio website for a Software Engineer, built as
 | CI/CD | GitHub Actions (build → deploy pipeline) |
 | Hosting | GitHub Pages |
 | Container | Docker (Node build → Nginx serve) |
-| IaC | Terraform (Cloudflare DNS) |
+| IaC | Terraform module for optional Cloudflare DNS / custom domain (not yet applied) |
 | Security | CodeQL, npm audit, Trivy |
 
 **What makes it worth talking about:**
@@ -242,7 +242,7 @@ The final image is significantly smaller than a Node.js image (~25MB vs ~180MB) 
 **Q: What security measures are in place?**
 
 - **Static secrets management**: all tokens and API keys live in GitHub Secrets, never in source. The `NEXT_PUBLIC_` env vars set at build time contain only non-sensitive configuration.
-- **Dependency scanning**: `npm audit --audit-level=high` runs on every push. Dependabot is enabled for weekly dependency updates.
+- **Dependency scanning**: `npm audit --audit-level=high` runs on every push. Dependabot is not enabled (no `.github/dependabot.yml`).
 - **CodeQL**: static analysis for JavaScript/TypeScript runs on every push and weekly. It catches common issues like XSS, prototype pollution, and insecure regex.
 - **Container scanning**: Trivy scans the Docker image for OS-level and package-level CVEs on every build.
 - **No server attack surface**: because the site is fully static, there is no backend, no database, no authentication surface, and no request handling code to exploit at runtime.

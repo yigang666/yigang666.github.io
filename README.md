@@ -131,8 +131,8 @@ Content changes require a dev server restart (parsed at build time).
 | CI/CD | GitHub Actions |
 | Hosting | GitHub Pages |
 | Container | Docker + Nginx Alpine |
-| IaC | Terraform (Cloudflare DNS) |
-| Security | CodeQL + Trivy + npm audit + Dependabot |
+| IaC | Terraform module for optional Cloudflare DNS / custom domain (not yet applied) |
+| Security | CodeQL + Trivy + npm audit |
 
 ---
 
@@ -141,4 +141,3 @@ Content changes require a dev server restart (parsed at build time).
 - No secrets in source — all tokens in GitHub Secrets
 - Fully static — no server, no attack surface at runtime
 - Automated scanning on every push and weekly
-- Dependabot enabled for npm ecosystem

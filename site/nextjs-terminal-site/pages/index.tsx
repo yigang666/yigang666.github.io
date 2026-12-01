@@ -15,9 +15,11 @@ const About: NextPage<AboutPageProps> = ({ about }) => {
 
   const role = lang === 'zh' ? (about.role_zh || about.role) : about.role;
   const location = lang === 'zh' ? (about.location_zh || about.location) : about.location;
+  const tagline = lang === 'zh' ? (about.tagline_zh || about.tagline) : about.tagline;
   const bio = lang === 'zh' ? (about.bio_zh || about.bio) : about.bio;
   const focus = lang === 'zh' && about.focus_zh.length ? about.focus_zh : about.focus;
-  const firstName = about.name.split(' ').slice(-1)[0];
+  const technologies = lang === 'zh' && about.technologies_zh.length ? about.technologies_zh : about.technologies;
+  const givenName = about.name.split(' ')[0] || about.name;
 
   return (
     <>
@@ -35,10 +37,10 @@ const About: NextPage<AboutPageProps> = ({ about }) => {
           {/* Text */}
           <div className="flex-1 md:pt-2">
             <p className="text-[#19c37d] text-sm font-medium mb-4 tracking-wide">
-              {role} · {location}
+              {tagline || `${role} · ${location}`}
             </p>
             <h1 className="text-5xl font-bold text-white mb-6 tracking-tight leading-tight">
-              {T.greeting} {firstName}
+              {T.greeting} {givenName}
             </h1>
             <p className="text-lg text-[#a0a0a0] leading-relaxed mb-10">
               {bio}
@@ -99,7 +101,7 @@ const About: NextPage<AboutPageProps> = ({ about }) => {
           {T.section_tech}
         </h2>
         <div className="flex flex-wrap gap-2">
-          {about.technologies.map((skill) => (
+          {technologies.map((skill) => (
             <span key={skill} className="bg-[#111] border border-[#222] text-[#a0a0a0] text-xs px-3 py-1.5 font-mono">
               {skill}
             </span>

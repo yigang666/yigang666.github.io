@@ -109,4 +109,4 @@ Set in: Settings → Secrets and variables → Actions → Variables
 - `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`
 
 ### Dependabot
-Enable in `.github/dependabot.yml` (weekly npm + Actions updates recommended).
+Not enabled. This repo has no `.github/dependabot.yml`.

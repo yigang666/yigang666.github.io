@@ -1,6 +1,6 @@
 ---
 title: 使用 GitHub Actions 为静态网站搭建 CI/CD 流水线
-date: 2024-06-20
+date: 2026-11-24
 ---
 
 静态网站也要 CI/CD。每次改完手动构建、手动上传，既慢又容易出错。用 GitHub Actions 可以做到：推代码就自动构建、自动发布到 GitHub Pages。这篇以 Next.js 静态导出网站为例，记录完整做法。

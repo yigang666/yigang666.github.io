@@ -9,9 +9,11 @@ role: Software Engineer
 role_zh: 软件工程师
 location: Singapore
 location_zh: 新加坡
+tagline: Software Engineer, targeting Cloud & Infrastructure / DevOps · Singapore
+tagline_zh: 软件工程师，目标方向为云与基础设施 / DevOps · 新加坡
 company: CrimsonLogic Pte Ltd
-bio: Experienced engineer with a focus on infrastructure reliability, CI/CD automation, and application performance monitoring. Passionate about Linux, observability, and systems that stay up.
-bio_zh: 专注基础设施稳定性、CI/CD 自动化与应用性能监控的工程师，常驻新加坡。热爱 Linux、可观测性以及永不宕机的系统。
+bio: Software engineer in Singapore. Day-to-day work covers incident response under existing SOPs and SLAs, deployments across SIT, UAT, and production, and application performance monitoring with Dynatrace.
+bio_zh: 新加坡的软件工程师。日常工作包括按既定 SOP 与 SLA 处理事故响应，协调 SIT、UAT 与生产环境的部署，以及使用 Dynatrace 进行应用性能监控。
 
 ### focus
 - Infrastructure Reliability
@@ -26,15 +28,31 @@ bio_zh: 专注基础设施稳定性、CI/CD 自动化与应用性能监控的工
 - 事故响应
 
 ### technologies
-- Dynatrace
-- Java
 - Linux
-- SQL
 - Bash
 - Python
-- Jenkins
+- Docker
+- Nginx
 - GitHub Actions
-- Terraform
+- Jenkins
+- Dynatrace
+- Java
+- SQL
+- Terraform (learning · DNS module only)
+- Next.js
+
+### technologies_zh
+- Linux
+- Bash
+- Python
+- Docker
+- Nginx
+- GitHub Actions
+- Jenkins
+- Dynatrace
+- Java
+- SQL
+- Terraform（学习中 · 仅 DNS 模块）
 - Next.js
 
 ---
@@ -64,8 +82,6 @@ zh- 使用 Dynatrace 进行应用性能监控与主动问题发现
 zh- 修复缺陷并协调 SIT、UAT 与生产环境的部署工作
 - Conducted sanity testing post-deployment to validate system functionality
 zh- 执行部署后健全性测试以验证系统功能
-- Demonstrated adaptability by quickly learning new technologies and processes as project needs evolved
-zh- 快速学习新技术和流程，展现良好的适应能力
 
 #### Robert Bosch (SEA) Pte Ltd
 role: Software Engineer (Internship)
@@ -88,17 +104,43 @@ period: July 2016 – May 2020
 ### skills
 
 #### technical
+- Linux
+- Bash
+- Python
+- Docker
+- Nginx
+- GitHub Actions
+- Jenkins
 - Dynatrace
 - Java
-- Linux
 - SQL
+- Terraform (learning · DNS module only)
+- Next.js
+
+#### technical_zh
+- Linux
+- Bash
+- Python
+- Docker
+- Nginx
+- GitHub Actions
+- Jenkins
+- Dynatrace
+- Java
+- SQL
+- Terraform（学习中 · 仅 DNS 模块）
+- Next.js
 
 #### certifications
 - RHCSA | https://rhtapps.redhat.com/verify?certId=250-058-419
 
 #### languages
-- English (Native)
 - Mandarin (Native)
+- English (Professional working proficiency)
+
+#### languages_zh
+- 普通话（母语）
+- 英语（专业工作水平）
 
 ---
 
@@ -107,54 +149,48 @@ period: July 2016 – May 2020
 ### yigang666.github.io
 status: LIVE
 url: https://github.com/yigang666/yigang666.github.io
-description: Personal DevOps portfolio — modern static site with CI/CD pipeline, automated deployment to GitHub Pages, and infrastructure managed via Terraform.
-description_zh: 个人 DevOps 作品集 — 现代化静态网站，包含 CI/CD 流水线、自动部署至 GitHub Pages 以及基于 Terraform 的基础设施管理。
-tech: Next.js, TypeScript, TailwindCSS, GitHub Actions, Terraform
+description: Personal portfolio. GitHub Actions is split into Build and Deploy, the Docker image is multi-stage (Node build, Nginx serve), and security-scan.yml runs CodeQL, npm audit, and Trivy. Includes a Terraform module for optional Cloudflare DNS / custom domain (not yet applied).
+description_zh: 个人作品集。GitHub Actions 拆分为 Build 与 Deploy，Docker 镜像为多阶段构建（Node 构建、Nginx 托管），security-scan.yml 运行 CodeQL、npm audit 与 Trivy。包含用于可选 Cloudflare DNS / 自定义域名的 Terraform 模块（尚未 apply）。
+tech: Next.js, TypeScript, GitHub Actions, Docker, Nginx, Terraform
 
-### incident-management-sop
-status: INTERNAL
-description: Automated incident response runbooks with structured SOPs and alerting integrations for production service continuity.
-description_zh: 包含结构化 SOP 和告警集成的自动化事故响应手册，保障生产服务连续性。
-tech: Dynatrace, PagerDuty, Bash, Python
+### thought-engine
+status: SOURCE
+url: https://github.com/yigang666/thought-engine
+description: FastAPI app that stores articles in SQLite. Google sign-in is required to upload. Tests run with pytest. This repository is not a live deployment.
+description_zh: 使用 FastAPI 与 SQLite 存储文章。上传需要 Google 登录。测试使用 pytest。该仓库不是已上线的部署。
+tech: Python, FastAPI, SQLite, pytest
 
-### performance-monitoring-suite
-status: INTERNAL
-description: Full-stack APM setup with Dynatrace dashboards, SLA alerting, and custom baseline thresholds for Java services.
-description_zh: 使用 Dynatrace 仪表盘、SLA 告警和自定义基线阈值构建的全栈 APM 监控方案。
-tech: Dynatrace, Java, SQL, Linux
+### Shift-Roster-Planner
+status: SOURCE
+url: https://github.com/yigang666/Shift-Roster-Planner
+description: Python and Streamlit tool for ITOC shift roster arrangement, with pytest tests.
+description_zh: 用于 ITOC 排班安排的 Python / Streamlit 工具，包含 pytest 测试。
+tech: Python, Streamlit, pytest
 
 ---
 
 ## blog
 
-### Turning AI Conversations into Articles That Last
-title_zh: 把和 AI 的对话，变成能留下的文章
-slug: why-i-write
-date: 2026-11-23
-tags: AI, Writing, Blog
-summary: Why this blog now publishes full articles distilled from conversations with AI — and how a chat becomes a post.
-summary_zh: 为什么这个博客开始把和 AI 的对话沉淀成完整文章，以及一次对话是怎么变成一篇文章的。
-
-### Setting Up Dynatrace APM for Java Microservices
-title_zh: 为 Java 微服务配置 Dynatrace APM
-slug: dynatrace-apm-java
-date: 2024-11-15
-tags: Dynatrace, Java, Monitoring, APM
-summary: A practical guide to instrumenting Java applications with Dynatrace OneAgent — covering auto-discovery, custom dashboards, and SLA alerting.
-summary_zh: 使用 Dynatrace OneAgent 对 Java 应用进行埋点的实践指南，涵盖自动发现、自定义仪表盘和 SLA 告警配置。
+### Building a CI/CD Pipeline for Static Sites on GitHub Actions
+title_zh: 使用 GitHub Actions 为静态网站搭建 CI/CD 流水线
+slug: cicd-github-actions
+date: 2026-11-24
+tags: CI/CD, GitHub Actions, Next.js, DevOps
+summary: Step-by-step walkthrough of creating a build, test, and deploy pipeline for a Next.js static export site using GitHub Actions and GitHub Pages.
+summary_zh: 使用 GitHub Actions 和 GitHub Pages 为 Next.js 静态导出网站创建构建、测试和部署流水线的完整步骤。
 
 ### RHCSA Study Notes: Key Concepts for Red Hat Certification
 title_zh: RHCSA 学习笔记：红帽认证核心知识点
 slug: rhcsa-study-notes
-date: 2024-09-02
+date: 2026-11-24
 tags: Linux, RHCSA, Red Hat, Certification
 summary: Notes from preparing for the RHCSA exam — systemd, SELinux, storage management, and user/group administration on RHEL.
 summary_zh: RHCSA 考试备考笔记，涵盖 systemd、SELinux、存储管理以及 RHEL 上的用户与组管理。
 
-### Building a CI/CD Pipeline for Static Sites on GitHub Actions
-title_zh: 使用 GitHub Actions 为静态网站搭建 CI/CD 流水线
-slug: cicd-github-actions
-date: 2024-06-20
-tags: CI/CD, GitHub Actions, Next.js, DevOps
-summary: Step-by-step walkthrough of creating a build, test, and deploy pipeline for a Next.js static export site using GitHub Actions and GitHub Pages.
-summary_zh: 使用 GitHub Actions 和 GitHub Pages 为 Next.js 静态导出网站创建构建、测试和部署流水线的完整步骤。
+### Setting Up Dynatrace APM for Java Microservices
+title_zh: 为 Java 微服务配置 Dynatrace APM
+slug: dynatrace-apm-java
+date: 2026-11-24
+tags: Dynatrace, Java, Monitoring, APM
+summary: A practical guide to instrumenting Java applications with Dynatrace OneAgent — covering auto-discovery, custom dashboards, and SLA alerting.
+summary_zh: 使用 Dynatrace OneAgent 对 Java 应用进行埋点的实践指南，涵盖自动发现、自定义仪表盘和 SLA 告警配置。

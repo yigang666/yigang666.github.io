@@ -71,7 +71,7 @@ This means:
 
 ## Dependabot
 
-Recommended configuration (`.github/dependabot.yml`):
+Not enabled. There is no `.github/dependabot.yml` in this repo. A configuration that could be added later:
 
 ```yaml
 version: 2

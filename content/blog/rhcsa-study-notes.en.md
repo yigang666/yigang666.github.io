@@ -1,6 +1,6 @@
 ---
 title: "RHCSA Study Notes: Key Concepts for Red Hat Certification"
-date: 2024-09-02
+date: 2026-11-24
 ---
 
 The RHCSA (EX200) tests hands-on ability on RHEL, not multiple-choice memorization. The whole exam is performed on real machines, and every task mirrors something you'd do in daily operations. These are the core topics from my preparation.

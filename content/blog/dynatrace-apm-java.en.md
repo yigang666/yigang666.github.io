@@ -1,6 +1,6 @@
 ---
 title: Setting Up Dynatrace APM for Java Microservices
-date: 2024-11-15
+date: 2026-11-24
 ---
 
 The easiest way to monitor Java microservices is to let Dynatrace's OneAgent discover them automatically. Once the agent is installed, services, call chains, and JVM metrics show up without changing any code. This post covers the full setup, from installation to alerting.

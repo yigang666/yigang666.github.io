@@ -12,6 +12,8 @@ const ResumePage: NextPage<ResumePageProps> = ({ resume, contact }) => {
   const { lang } = useLang();
   const T = t[lang].resume;
   const { experience, education, skills } = resume;
+  const technical = lang === 'zh' && skills.technical_zh.length ? skills.technical_zh : skills.technical;
+  const languages = lang === 'zh' && skills.languages_zh.length ? skills.languages_zh : skills.languages;
 
   return (
     <>
@@ -37,6 +39,32 @@ const ResumePage: NextPage<ResumePageProps> = ({ resume, contact }) => {
             <span className="text-[#a0a0a0] text-sm">{contact.phone}</span>
           </div>
         </div>
+
+        {skills.certifications.length > 0 && (
+          <section className="mb-16">
+            <h2 className="text-xs font-semibold text-[#555] uppercase tracking-widest mb-8">{T.certifications}</h2>
+            <div className="flex flex-wrap gap-2">
+              {skills.certifications.map((cert: Certification) =>
+                cert.url ? (
+                  <a
+                    key={cert.name}
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-[#111] border border-[#19c37d]/30 text-[#19c37d] text-xs px-3 py-1.5 font-mono hover:bg-[#19c37d]/10 transition-colors flex items-center gap-1"
+                  >
+                    {cert.name}
+                    <span className="text-[#19c37d]/60">↗</span>
+                  </a>
+                ) : (
+                  <span key={cert.name} className="bg-[#111] border border-[#19c37d]/30 text-[#19c37d] text-xs px-3 py-1.5 font-mono">
+                    {cert.name}
+                  </span>
+                )
+              )}
+            </div>
+          </section>
+        )}
 
         {/* Experience */}
         <section className="mb-16">
@@ -96,38 +124,15 @@ const ResumePage: NextPage<ResumePageProps> = ({ resume, contact }) => {
             <div>
               <p className="text-[#555] text-xs uppercase tracking-wider mb-3">{T.technical}</p>
               <div className="flex flex-wrap gap-2">
-                {skills.technical.map(s => (
+                {technical.map(s => (
                   <span key={s} className="bg-[#111] border border-[#222] text-[#a0a0a0] text-xs px-3 py-1.5 font-mono">{s}</span>
                 ))}
               </div>
             </div>
             <div>
-              <p className="text-[#555] text-xs uppercase tracking-wider mb-3">{T.certifications}</p>
-              <div className="flex flex-wrap gap-2">
-                {skills.certifications.map((cert: Certification) =>
-                  cert.url ? (
-                    <a
-                      key={cert.name}
-                      href={cert.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-[#111] border border-[#19c37d]/30 text-[#19c37d] text-xs px-3 py-1.5 font-mono hover:bg-[#19c37d]/10 transition-colors flex items-center gap-1"
-                    >
-                      {cert.name}
-                      <span className="text-[#19c37d]/60">↗</span>
-                    </a>
-                  ) : (
-                    <span key={cert.name} className="bg-[#111] border border-[#19c37d]/30 text-[#19c37d] text-xs px-3 py-1.5 font-mono">
-                      {cert.name}
-                    </span>
-                  )
-                )}
-              </div>
-            </div>
-            <div>
               <p className="text-[#555] text-xs uppercase tracking-wider mb-3">{T.languages}</p>
               <div className="flex flex-wrap gap-2">
-                {skills.languages.map(s => (
+                {languages.map(s => (
                   <span key={s} className="bg-[#111] border border-[#222] text-[#a0a0a0] text-xs px-3 py-1.5 font-mono">{s}</span>
                 ))}
               </div>

@@ -1,6 +1,6 @@
 ---
 title: Building a CI/CD Pipeline for Static Sites on GitHub Actions
-date: 2024-06-20
+date: 2026-11-24
 ---
 
 Static sites need CI/CD too. Building and uploading by hand after every change is slow and error-prone. With GitHub Actions, pushing code can automatically build and publish to GitHub Pages. This post walks through the full setup, using a Next.js static-export site as the example.
