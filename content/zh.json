@@ -5,10 +5,11 @@
     "tagline": "新加坡 · RHCSA 认证 · 云与基础设施 / DevOps",
     "bio": "具有软件开发背景与基础设施运维实践经验的系统工程师，涉及 Linux、Windows、虚拟化、自动化及生产故障处理。关注新加坡云基础设施与 DevOps 岗位。",
     "focus": [
-      "基础设施稳定性",
-      "CI/CD 自动化",
-      "应用性能监控",
-      "事故响应"
+      "Linux / RHEL 与 Windows Server",
+      "Ansible 自动化与 Bash / Python 脚本",
+      "Nutanix 与 VMware vSphere 虚拟化",
+      "监控与生产故障排查",
+      "CI/CD 与变更验证"
     ]
   },
   "experience": {
