@@ -28,7 +28,7 @@ jobs:
           cache-dependency-path: site/nextjs-terminal-site/package-lock.json
 
       - name: Set up Python for static assets
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Generate resume, social image and sitemap
