@@ -1,0 +1,83 @@
+{
+  "about": {
+    "role": "系统工程师 | IT 基础设施与运维",
+    "location": "新加坡",
+    "tagline": "新加坡 · RHCSA 认证 · 云与基础设施 / DevOps",
+    "bio": "具有软件开发背景与基础设施运维实践经验的系统工程师，涉及 Linux、Windows、虚拟化、自动化及生产故障处理。关注新加坡云基础设施与 DevOps 岗位。",
+    "focus": [
+      "基础设施稳定性",
+      "CI/CD 自动化",
+      "应用性能监控",
+      "事故响应"
+    ]
+  },
+  "experience": {
+    "infrastructure": {
+      "role": "系统工程师",
+      "bullets": [
+        "为 NOC 运维开发自助式 Ansible 诊断工具。",
+        "在 Nutanix 和 VMware vSphere 上部署 RHEL 与 Windows 服务器。",
+        "支持分阶段操作系统补丁更新、金丝雀验证与变更后检查。",
+        "处理基础设施告警、执行经批准的变更，并维护运维手册及 CMDB 记录。"
+      ]
+    },
+    "software": {
+      "role": "软件工程师",
+      "bullets": [
+        "支持 GoBusiness/LicenceOne 生产服务，包括申请、审批和支付流程。",
+        "使用 Nagios、Dynatrace、集中日志及主机日志排查故障，并支持紧急修复发布。",
+        "通过拉取请求、代码审查与 CI/CD 交付修复和功能改进至 UAT 及生产环境。",
+        "更新流水线配置以支持应用交付。"
+      ]
+    },
+    "bosch": {
+      "role": "软件工程师（实习）",
+      "bullets": [
+        "使用 Bash 和 Python 构建并维护 Debian 软件包，支持 Jenkins 自动化构建及 Jira 跟踪。"
+      ]
+    }
+  },
+  "education": {
+    "smu": {
+      "degree": "信息系统理学学士"
+    }
+  },
+  "skillLabels": {
+    "production": "生产运维",
+    "application": "应用工程",
+    "labs": "个人实验",
+    "learning": "学习中"
+  },
+  "languages": [
+    "普通话（母语）",
+    "英语（专业工作水平）"
+  ],
+  "projects": {
+    "yigang666.github.io": {
+      "description": "使用 GitHub Pages 托管的双语技术作品集，包含自动静态构建、独立域名、DNS 与 HTTPS；案例记录迁移及排障。"
+    },
+    "thought-engine": {
+      "description": "使用 FastAPI 与 SQLite 存储文章。上传需要 Google 登录。测试使用 pytest。该仓库不是已上线的部署。"
+    },
+    "Shift-Roster-Planner": {
+      "description": "用于 ITOC 排班安排的 Python / Streamlit 工具，包含 pytest 测试。"
+    },
+    "cloud-infrastructure-labs": {
+      "description": "可复现的基础设施学习仓库，用于记录实验配置、排障证据与验证。项目已初始化，尚未记录完成的实验。"
+    }
+  },
+  "blog": {
+    "cicd-github-actions": {
+      "title": "使用 GitHub Actions 为静态网站搭建 CI/CD 流水线",
+      "summary": "使用 GitHub Actions 和 GitHub Pages 为 Next.js 静态导出网站创建构建、测试和部署流水线的完整步骤。"
+    },
+    "rhcsa-study-notes": {
+      "title": "RHCSA 学习笔记：红帽认证核心知识点",
+      "summary": "RHCSA 考试备考笔记，涵盖 systemd、SELinux、存储管理以及 RHEL 上的用户与组管理。"
+    },
+    "dynatrace-apm-java": {
+      "title": "为 Java 微服务配置 Dynatrace APM",
+      "summary": "使用 Dynatrace OneAgent 对 Java 应用进行埋点的实践指南，涵盖自动发现、自定义仪表盘和 SLA 告警配置。"
+    }
+  }
+}

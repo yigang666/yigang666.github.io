@@ -1,0 +1,83 @@
+{
+  "about": {
+    "role": "System Engineer | IT Infrastructure & Operations",
+    "location": "Singapore",
+    "tagline": "Singapore · RHCSA certified · Cloud & Infrastructure / DevOps",
+    "bio": "System engineer with a software engineering background and hands-on infrastructure operations experience across Linux, Windows, virtualisation, automation and production incident response. Seeking Cloud Infrastructure and DevOps opportunities in Singapore.",
+    "focus": [
+      "Infrastructure Reliability",
+      "CI/CD Automation",
+      "Application Performance Monitoring",
+      "Incident Response"
+    ]
+  },
+  "experience": {
+    "infrastructure": {
+      "role": "System Engineer",
+      "bullets": [
+        "Developed self-service Ansible diagnostics for NOC operations.",
+        "Provisioned RHEL and Windows servers on Nutanix and VMware vSphere.",
+        "Supported staged OS patching, canary validation and post-change checks.",
+        "Responded to infrastructure alerts, executed approved changes and maintained runbooks and CMDB records."
+      ]
+    },
+    "software": {
+      "role": "Software Engineer",
+      "bullets": [
+        "Supported GoBusiness/LicenceOne production services, including application, approval and payment workflows.",
+        "Investigated incidents using Nagios, Dynatrace, centralised logs and host logs; supported hotfix releases.",
+        "Delivered fixes and enhancements through pull requests, code reviews and CI/CD deployments to UAT and production.",
+        "Updated pipeline configuration to support application delivery."
+      ]
+    },
+    "bosch": {
+      "role": "Software Engineer (Internship)",
+      "bullets": [
+        "Built and maintained Debian packages with Bash and Python; supported automated Jenkins builds and Jira tracking."
+      ]
+    }
+  },
+  "education": {
+    "smu": {
+      "degree": "B.Sc. Information Systems"
+    }
+  },
+  "skillLabels": {
+    "production": "Production infrastructure",
+    "application": "Application engineering",
+    "labs": "Personal projects",
+    "learning": "Currently learning"
+  },
+  "languages": [
+    "Mandarin (Native)",
+    "English (Professional working proficiency)"
+  ],
+  "projects": {
+    "yigang666.github.io": {
+      "description": "Bilingual technical portfolio hosted on GitHub Pages with automated static builds, a custom domain, DNS and HTTPS. See the case study for the migration and troubleshooting."
+    },
+    "thought-engine": {
+      "description": "FastAPI app that stores articles in SQLite. Google sign-in is required to upload. Tests run with pytest. This repository is not a live deployment."
+    },
+    "Shift-Roster-Planner": {
+      "description": "Python and Streamlit tool for ITOC shift roster arrangement, with pytest tests."
+    },
+    "cloud-infrastructure-labs": {
+      "description": "A reproducible infrastructure learning repository for documenting lab configuration, troubleshooting evidence and validation. Initialised; hands-on experiments are not yet recorded as complete."
+    }
+  },
+  "blog": {
+    "cicd-github-actions": {
+      "title": "Building a CI/CD Pipeline for Static Sites on GitHub Actions",
+      "summary": "Step-by-step walkthrough of creating a build, test, and deploy pipeline for a Next.js static export site using GitHub Actions and GitHub Pages."
+    },
+    "rhcsa-study-notes": {
+      "title": "RHCSA Study Notes: Key Concepts for Red Hat Certification",
+      "summary": "Notes from preparing for the RHCSA exam — systemd, SELinux, storage management, and user/group administration on RHEL."
+    },
+    "dynatrace-apm-java": {
+      "title": "Setting Up Dynatrace APM for Java Microservices",
+      "summary": "A practical guide to instrumenting Java applications with Dynatrace OneAgent — covering auto-discovery, custom dashboards, and SLA alerting."
+    }
+  }
+}

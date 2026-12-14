@@ -1,67 +1,18 @@
-import { createContext, useContext, useState, useLayoutEffect, type ReactNode } from 'react';
-
+import { createContext, useContext, useEffect, type ReactNode } from 'react';
+import { useRouter } from 'next/router';
 export type Lang = 'en' | 'zh';
-
-interface LangContextValue {
-  lang: Lang;
-  setLang: (l: Lang) => void;
+export function localizedPath(path: string, lang: Lang): string {
+  const plain = path.replace(/^\/zh(?=\/|$)/, '') || '/';
+  return lang === 'zh' ? (plain === '/' ? '/zh/' : '/zh' + plain) : plain;
 }
-
-export const LangContext = createContext<LangContextValue>({
-  lang: 'en',
-  setLang: () => {},
-});
-
-function readStoredLang(): Lang {
-  try {
-    const stored = localStorage.getItem('lang');
-    if (stored === 'en' || stored === 'zh') return stored;
-  } catch {
-    /* private mode or blocked storage */
-  }
-  return 'en';
+export const LangContext = createContext<{lang: Lang; setLang: (l: Lang) => void}>({lang:'en',setLang:()=>{}});
+export function LangProvider({children}: {children: ReactNode}) {
+  const router = useRouter();
+  const lang: Lang = /^\/zh(?:\/|$)/.test(router.pathname) ? 'zh' : 'en';
+  useEffect(() => { document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'; }, [lang]);
+  return <LangContext.Provider value={{lang,setLang:(l)=>{ if(l !== lang) void router.push(localizedPath(router.asPath,l)); }}}>{children}</LangContext.Provider>;
 }
-
-export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('en');
-  const [ready, setReady] = useState(false);
-
-  useLayoutEffect(() => {
-    const next = readStoredLang();
-    document.documentElement.lang = next;
-    setLangState(next);
-    setReady(true);
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!ready) return;
-    document.documentElement.lang = lang;
-    document.documentElement.classList.add('lang-ready');
-  }, [ready, lang]);
-
-  const setLang = (l: Lang) => {
-    try {
-      localStorage.setItem('lang', l);
-    } catch {
-      /* private mode or blocked storage */
-    }
-    document.documentElement.lang = l;
-    setLangState(l);
-  };
-
-  return (
-    <LangContext.Provider value={{ lang, setLang }}>
-      {children}
-    </LangContext.Provider>
-  );
-}
-
-export function useLang() {
-  return useContext(LangContext);
-}
-
-// ── Static UI translations ──────────────────────────────────────────────────
-
+export function useLang() { return useContext(LangContext); }
 export const t = {
   en: {
     nav: {
@@ -89,7 +40,7 @@ export const t = {
     },
     projects: {
       title: 'Projects',
-      subtitle: 'Public repositories I can link to.',
+      subtitle: 'Selected engineering projects and technical case studies.',
       github: 'View on GitHub',
       proprietary: 'Proprietary · Not public',
     },
@@ -133,7 +84,7 @@ export const t = {
     },
     projects: {
       title: '项目',
-      subtitle: '可以公开查看的代码仓库。',
+      subtitle: '精选工程项目与技术案例。',
       github: '在 GitHub 查看',
       proprietary: '保密项目 · 不公开',
     },

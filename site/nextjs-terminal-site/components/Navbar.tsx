@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useLang, t } from '../lib/i18n';
+import { useLang, t, localizedPath } from '../lib/i18n';
 
 const NAV_HREFS = [
   { href: '/', key: 'about' },
@@ -25,7 +25,7 @@ export default function Navbar() {
         onClick={() => setLang('en')}
         aria-pressed={lang === 'en'}
         className={`text-[13px] font-medium transition-colors px-1 ${
-          lang === 'en' ? 'text-[#19c37d]' : 'text-[#555] hover:text-[#a0a0a0]'
+          lang === 'en' ? 'text-[#19c37d]' : 'text-[#919191] hover:text-[#a0a0a0]'
         }`}
       >
         EN
@@ -35,7 +35,7 @@ export default function Navbar() {
         onClick={() => setLang('zh')}
         aria-pressed={lang === 'zh'}
         className={`text-[13px] font-medium transition-colors px-1 ${
-          lang === 'zh' ? 'text-[#19c37d]' : 'text-[#555] hover:text-[#a0a0a0]'
+          lang === 'zh' ? 'text-[#19c37d]' : 'text-[#919191] hover:text-[#a0a0a0]'
         }`}
       >
         中
@@ -51,7 +51,7 @@ export default function Navbar() {
       >
         <div className="max-w-5xl mx-auto px-6 h-full flex items-center justify-between">
           <Link
-            href="/"
+            href={localizedPath('/',lang)}
             className="text-white font-bold text-base tracking-tight hover:text-white transition-colors flex-shrink-0"
           >
             Yigang Li
@@ -62,9 +62,9 @@ export default function Navbar() {
             {NAV_HREFS.map(({ href, key }) => (
               <Link
                 key={href}
-                href={href}
+                href={localizedPath(href,lang)}
                 className={`text-[15px] transition-colors duration-150 no-underline text-center min-w-[56px] ${
-                  pathname === href ? 'text-[#19c37d]' : 'text-[#a0a0a0] hover:text-white'
+                  pathname.replace(/^\/zh(?=\/|$)/, '') === href || (href === '/' && pathname === '/zh') ? 'text-[#19c37d]' : 'text-[#a0a0a0] hover:text-white'
                 }`}
               >
                 {t[lang].nav[key]}
@@ -81,7 +81,7 @@ export default function Navbar() {
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               className="text-[#a0a0a0] hover:text-white transition-colors p-1"
-              aria-label="Toggle menu"
+              aria-label="Toggle menu" aria-expanded={menuOpen}
             >
               {menuOpen ? (
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -107,9 +107,9 @@ export default function Navbar() {
             {NAV_HREFS.map(({ href, key }) => (
               <Link
                 key={href}
-                href={href}
+                href={localizedPath(href,lang)}
                 className={`text-[15px] py-3 border-b border-[#111] transition-colors no-underline ${
-                  pathname === href ? 'text-[#19c37d]' : 'text-[#a0a0a0]'
+                  pathname.replace(/^\/zh(?=\/|$)/, '') === href || (href === '/' && pathname === '/zh') ? 'text-[#19c37d]' : 'text-[#a0a0a0]'
                 }`}
               >
                 {t[lang].nav[key]}
