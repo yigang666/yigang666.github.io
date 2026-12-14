@@ -27,9 +27,14 @@ jobs:
           cache: 'npm'
           cache-dependency-path: site/nextjs-terminal-site/package-lock.json
 
-      - name: Load configuration
-        run: source scripts/load-config.sh
-        shell: bash
+      - name: Set up Python for static assets
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate resume, social image and sitemap
+        run: |
+          python -m pip install -r scripts/requirements-assets.txt
+          python scripts/generate_portfolio_assets.py
 
       - name: Install dependencies
         working-directory: site/nextjs-terminal-site
@@ -37,13 +42,20 @@ jobs:
 
       - name: Build static site
         working-directory: site/nextjs-terminal-site
-        env:
-          NEXT_PUBLIC_GITHUB_REPO: ${{ vars.NEXT_PUBLIC_GITHUB_REPO || 'yigang666/yigang666.github.io' }}
-          NEXT_PUBLIC_GITHUB_API_BASE: ${{ vars.NEXT_PUBLIC_GITHUB_API_BASE || 'https://api.github.com' }}
-          NEXT_PUBLIC_PLAUSIBLE_ENDPOINT: ${{ vars.NEXT_PUBLIC_PLAUSIBLE_ENDPOINT || 'https://plausible.io' }}
-          NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${{ vars.NEXT_PUBLIC_PLAUSIBLE_DOMAIN || '' }}
-          NEXT_PUBLIC_DASHBOARD_REFRESH_SECONDS: '60'
         run: npm run build
+
+      - name: Validate exported recruitment assets and language routes
+        working-directory: site/nextjs-terminal-site
+        run: |
+          test -s out/resume.pdf
+          test -s out/social.png
+          test -s out/sitemap.xml
+          test -s out/index.html
+          test -s out/zh/index.html
+          test -s out/resume/index.html
+          test -s out/zh/resume/index.html
+          test -s out/projects/portfolio/index.html
+          test -s out/zh/projects/portfolio/index.html
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4

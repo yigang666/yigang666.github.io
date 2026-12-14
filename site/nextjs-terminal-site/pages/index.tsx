@@ -27,7 +27,7 @@ const About: NextPage<AboutPageProps> = ({ about }) => {
         <title>Yigang Li — {role}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={`Yigang Li — ${role} based in ${location}.`} />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicon.svg" />
       </Head>
 
       {/* Hero */}
@@ -58,6 +58,7 @@ const About: NextPage<AboutPageProps> = ({ about }) => {
               >
                 {t[lang].nav.projects}
               </Link>
+              <a href="/resume.pdf" download="Yigang-Li-Resume.pdf" className="px-5 py-2.5 border border-[#2a2a2a] text-[#f5f5f5] text-sm font-medium hover:bg-[#111]">{lang === "zh" ? "下载英文简历" : "Download CV"}</a>
             </div>
           </div>
 

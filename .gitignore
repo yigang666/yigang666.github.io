@@ -40,3 +40,9 @@ Thumbs.db
 # Logs
 *.log
 logs/
+
+# Generated portfolio assets (built from content JSON)
+site/nextjs-terminal-site/public/resume.pdf
+site/nextjs-terminal-site/public/social.png
+site/nextjs-terminal-site/public/sitemap.xml
+.venv/

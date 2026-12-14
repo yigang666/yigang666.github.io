@@ -22,6 +22,10 @@ Edit factual data once, edit translations separately, and run the build. Missing
 ## Development
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r scripts/requirements-assets.txt
+python scripts/generate_portfolio_assets.py
 cd site/nextjs-terminal-site
 npm ci
 npm run dev
@@ -29,3 +33,5 @@ npm run build
 ```
 
 The static export is `out/`. Pull requests run Build; successful main builds deploy to GitHub Pages. Do not apply Terraform against the live domain without first reconciling existing DNS state.
+
+The CI build generates `resume.pdf`, `social.png` and `sitemap.xml` from the same content files before static export. No extra runtime service is required.
