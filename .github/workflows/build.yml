@@ -54,6 +54,12 @@ jobs:
           test -s out/zh/index.html
           test -s out/resume/index.html
           test -s out/zh/resume/index.html
+          test -s out/contact/index.html
+          test -s out/zh/contact/index.html
+          grep -q 'id="contact"' out/index.html
+          grep -q 'id="contact"' out/zh/index.html
+          ! grep -q '<loc>https://liyigang.org/contact/' out/sitemap.xml
+          ! grep -q '<loc>https://liyigang.org/zh/contact/' out/sitemap.xml
           test -s out/projects/portfolio/index.html
           test -s out/zh/projects/portfolio/index.html
 
