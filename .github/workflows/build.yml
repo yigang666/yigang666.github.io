@@ -57,10 +57,42 @@ jobs:
           test -s out/projects/portfolio/index.html
           test -s out/zh/projects/portfolio/index.html
 
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+      - name: Validate additional case studies
+        working-directory: site/nextjs-terminal-site
+        run: |
+          for slug in cloud-infrastructure-labs shift-roster-planner thought-engine; do
+            test -s "out/projects/$slug/index.html"
+            test -s "out/zh/projects/$slug/index.html"
+          done
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: site-out
           path: site/nextjs-terminal-site/out/
-          retention-days: 1
-          if-no-files-found: error
+
+  deploy:
+    name: Deploy Pages
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Check production website
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --retry-delay 5 https://liyigang.org/ -o /tmp/portfolio-home.html
+          curl --fail --silent --show-error --location --retry 3 --retry-delay 5 https://liyigang.org/zh/ -o /dev/null
+          curl --fail --silent --show-error --location --retry 3 --retry-delay 5 https://liyigang.org/resume.pdf -o /tmp/resume.pdf
+          head -c 5 /tmp/resume.pdf | grep -q '%PDF-'

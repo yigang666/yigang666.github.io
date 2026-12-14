@@ -4,7 +4,7 @@ Bilingual portfolio for Yigang Li, a system engineer in Singapore with a softwar
 
 ## Production architecture
 
-Next.js static export → GitHub Actions build → GitHub Pages; Cloudflare manages the custom domain and DNS. The container and Terraform files are optional experiments, not the production runtime.
+Next.js static export → GitHub Actions build → GitHub Pages; Cloudflare manages the custom domain and DNS. Docker, Nginx and Terraform are deliberately not part of this site; prior experiments remain in Git history. Cloudflare DNS is maintained separately.
 
 ## Language routes
 
@@ -32,6 +32,10 @@ npm run dev
 npm run build
 ```
 
-The static export is `out/`. Pull requests run Build; successful main builds deploy to GitHub Pages. Do not apply Terraform against the live domain without first reconciling existing DNS state.
+The static export is `out/`. Pull requests run the build and export checks; pushes to main deploy the same build artifact and check the production URLs. CodeQL and npm audit run separately. Do not modify production DNS unless deliberately changing the domain.
 
 The CI build generates `resume.pdf`, `social.png` and `sitemap.xml` from the same content files before static export. No extra runtime service is required.
+
+## Selected project cases
+
+The portfolio includes the actual DNS migration case, the initialised infrastructure lab repository, the roster planner, and Thought Engine. Project claims distinguish documented tests, planned work, and live deployments.

@@ -96,6 +96,14 @@ const About: NextPage<AboutPageProps> = ({ about }) => {
 
       <div className="max-w-3xl mx-auto px-8"><div className="border-t border-[#1a1a1a]" /></div>
 
+      <section className="max-w-3xl mx-auto px-8 py-16">
+        <h2 className="text-xs font-semibold text-[#919191] uppercase tracking-widest mb-6">{lang==="zh"?"精选工程项目":"Selected engineering work"}</h2>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <Link className="border border-[#333] p-5 hover:border-[#19c37d]" href={localizedPath('/projects/portfolio/',lang)}><span className="text-white font-semibold">{lang==="zh"?"个人站点与 DNS 迁移":"Portfolio and DNS migration"}</span><p className="text-[#a0a0a0] text-sm mt-2">{lang==="zh"?"真实域名迁移和排障案例":"Custom domain and real DNS troubleshooting."}</p></Link>
+          <Link className="border border-[#333] p-5 hover:border-[#19c37d]" href={localizedPath('/projects/cloud-infrastructure-labs/',lang)}><span className="text-white font-semibold">Cloud Infrastructure Labs</span><p className="text-[#a0a0a0] text-sm mt-2">{lang==="zh"?"实验仓库 · 初始化阶段":"Hands-on lab repository · initialised."}</p></Link>
+        </div>
+      </section>
+      <div className="max-w-3xl mx-auto px-8"><div className="border-t border-[#1a1a1a]" /></div>
       {/* Technologies */}
       <section className="max-w-3xl mx-auto px-8 py-16">
         <h2 className="text-xs font-semibold text-[#919191] uppercase tracking-widest mb-8">

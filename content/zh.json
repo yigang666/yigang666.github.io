@@ -61,6 +61,9 @@
     },
     "Shift-Roster-Planner": {
       "description": "用于 ITOC 排班安排的 Python / Streamlit 工具，包含 pytest 测试。"
+    },
+    "cloud-infrastructure-labs": {
+      "description": "可复现的基础设施学习仓库，用于记录实验配置、排障证据与验证。项目已初始化，尚未记录完成的实验。"
     }
   },
   "blog": {

@@ -94,6 +94,18 @@
       ]
     },
     {
+      "id": "cloud-infrastructure-labs",
+      "name": "Cloud Infrastructure Labs",
+      "status": "SOURCE",
+      "url": "https://github.com/yigang666/cloud-infrastructure-labs",
+      "tech": [
+        "Kubernetes",
+        "Linux",
+        "Git",
+        "Troubleshooting"
+      ]
+    },
+    {
       "id": "thought-engine",
       "name": "thought-engine",
       "status": "SOURCE",

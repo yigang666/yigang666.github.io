@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {cases} from '../lib/projectCases';
 import Head from 'next/head';
 import type { GetStaticProps, NextPage } from 'next';
 import { parseContent, getContentPath, type ProjectData } from '../lib/parseContent';
@@ -54,7 +55,7 @@ const Projects: NextPage<ProjectsPageProps> = ({ projects }) => {
                   ))}
                 </div>
 
-                {project.name === "yigang666.github.io" && <Link href={localizedPath("/projects/portfolio/",lang)} className="text-[#19c37d] text-sm mb-3">{lang==="zh"?"查看迁移案例":"Read case study"} →</Link>}
+                {(project.name === "yigang666.github.io" || project.name === "Cloud Infrastructure Labs" || Object.keys(cases).includes(project.name.toLowerCase())) && <Link href={localizedPath('/projects/'+(project.name==="yigang666.github.io"?"portfolio":project.name==="Cloud Infrastructure Labs"?"cloud-infrastructure-labs":project.name.toLowerCase())+'/',lang)} className="text-[#19c37d] text-sm mb-3">{lang==="zh"?"查看项目案例":"Read case study"} →</Link>}
                 {project.url ? (
                   <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-[#a0a0a0] hover:text-white text-xs transition-colors flex items-center gap-1">
                     {T.github} <span className="text-[#333]">↗</span>

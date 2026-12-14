@@ -96,7 +96,7 @@ def social():
 
 
 def sitemap():
-    paths = ['/', '/resume/', '/projects/', '/projects/portfolio/', '/blog/', '/contact/']
+    paths = ['/', '/resume/', '/projects/', '/projects/portfolio/', '/projects/cloud-infrastructure-labs/', '/projects/shift-roster-planner/', '/projects/thought-engine/', '/blog/', '/contact/']
     for post in p['blog']:
         slug = post['slug']
         if any((CONTENT / 'blog' / (slug + ext)).is_file() for ext in ('.md', '.en.md', '.zh.md')):
