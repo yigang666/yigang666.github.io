@@ -26,7 +26,7 @@ const ResumePage: NextPage<ResumePageProps> = ({ resume, contact }) => {
 
         {/* Header */}
         <div className="mb-16">
-          <h1 className="text-4xl font-bold text-white tracking-tight mb-3">Yigang Li — {T.title}</h1><p className="text-[#a0a0a0] mb-4">{lang === "zh" ? "系统工程师 · RHCSA · 新加坡" : "System Engineer · RHCSA · Singapore"}</p><div className="flex flex-wrap gap-3 mb-5 print:hidden"><a href="/resume.pdf" download="Yigang-Li-Resume.pdf" className="bg-white text-black px-4 py-2 font-semibold">{lang === "zh" ? "下载英文简历 PDF" : "Download CV (PDF)"}</a><button type="button" onClick={()=>window.print()} className="border border-[#555] px-4 py-2">{lang === "zh" ? "打印 / 保存 PDF" : "Print / Save as PDF"}</button></div>
+          <h1 className="text-4xl font-bold text-white tracking-tight mb-3">Yigang Li — {T.title}</h1><p className="text-[#a0a0a0] mb-4">{lang === "zh" ? "系统工程师 · RHCSA · 新加坡" : "System Engineer · RHCSA · Singapore"}</p><div className="flex flex-wrap gap-3 mb-5 print:hidden"><a href="/resume.pdf" download="Yigang-Li-Resume.pdf" className="bg-white text-black px-4 py-2 font-semibold">{lang === "zh" ? "下载英文简历 PDF" : "Download CV (PDF)"}</a></div>
           <div className="flex gap-4 flex-wrap items-center">
             <a href={`mailto:${contact.email}`} className="text-[#a0a0a0] hover:text-white text-sm transition-colors">
               {contact.email}
