@@ -38,18 +38,14 @@ Open http://localhost:3000. For a production-like local preview, run `npm run bu
 
 | Document | Purpose |
 | --- | --- |
-| [USAGE](docs/USAGE.md) | 中文日常维护入口：本地运行、内容更新、发布检查 |
-| [Architecture](docs/architecture.md) | Components, boundaries and source-of-truth |
-| [Content](docs/content.md) | 双语履历、博客、项目、SEO 和 PDF |
-| [CI/CD](docs/cicd.md) | Build, review, release and rollback |
-| [Operations](docs/operations.md) | DNS, TLS, smoke checks and incident runbook |
-| [Security](docs/security.md) | Dependency review, security findings and exposure |
-| [Interview](docs/interview.md) | Explain the portfolio and its evidence |
-| [Learning](docs/LEARNING.md) | Improve the portfolio without inflating claims |
-| [Changelog](docs/changelog.md) | Material design and maintenance changes |
+| [Architecture](docs/architecture.md) | Production design, source of truth, project evidence and interview walkthrough |
+| [Usage](docs/USAGE.md) | 本地开发、双语内容、项目、博客及 PDF 维护 |
+| [Operations](docs/operations.md) | CI/CD, review, release, rollback, DNS, incidents and security |
+
+[Changelog](docs/changelog.md) records material changes. The site exposes four navigation items (About, Resume, Projects, Blog), with contact links in the footer. Previously shared contact URLs remain compatibility routes.
 
 ## Content and generated files
 
 Shared facts: `content/profile.json`; localized copy: `content/en.json`, `content/zh.json`; articles: `content/blog/`. PDF layout: `scripts/resume_layout.py`. The generator creates the CV, social image and sitemap in the site's `public/` directory. Do not edit generated exports directly. Keep personal data limited to what is intended for public release.
 
-The public portfolio documents actual work, not planned achievements. Security scans run separately from release builds. See the security runbook for known dependency risk.
+The public portfolio documents actual work, not planned achievements. Security scans run separately from release builds. See the operations handbook for known dependency risk.

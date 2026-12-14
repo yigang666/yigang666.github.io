@@ -5,7 +5,8 @@ const origin='https://liyigang.org';
 const normalize=(p:string)=>{const clean=p.split(/[?#]/)[0];return clean.endsWith('/')?clean:clean+'/';};
 export default function Seo(){
   const {lang}=useLang(); const {asPath}=useRouter();
-  const en=normalize(localizedPath(asPath,'en'));const zh=normalize(localizedPath(asPath,'zh'));
+  const path=normalize(localizedPath(asPath,'en')) === '/contact/' ? '/' : asPath;
+  const en=normalize(localizedPath(path,'en'));const zh=normalize(localizedPath(path,'zh'));
   const canonical=origin+(lang==='zh'?zh:en);
   const section=en.split('/')[1] || 'about';
   const names:Record<string,string>={about:'Portfolio',resume:'Resume',projects:'Projects',blog:'Technical Blog',contact:'Contact'};

@@ -1,1 +1,1 @@
-export { default, getStaticProps } from '../contact';
+export { default } from '../contact';

@@ -8,7 +8,6 @@ const NAV_HREFS = [
   { href: '/resume', key: 'resume' },
   { href: '/projects', key: 'projects' },
   { href: '/blog', key: 'blog' },
-  { href: '/contact', key: 'contact' },
 ] as const;
 
 export default function Navbar() {

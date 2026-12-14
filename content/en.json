@@ -5,10 +5,11 @@
     "tagline": "Singapore · RHCSA certified · Cloud & Infrastructure / DevOps",
     "bio": "System engineer with a software engineering background and hands-on infrastructure operations experience across Linux, Windows, virtualisation, automation and production incident response. Seeking Cloud Infrastructure and DevOps opportunities in Singapore.",
     "focus": [
-      "Infrastructure Reliability",
-      "CI/CD Automation",
-      "Application Performance Monitoring",
-      "Incident Response"
+      "Linux / RHEL & Windows Server",
+      "Ansible automation & Bash / Python scripting",
+      "Nutanix & VMware vSphere",
+      "Monitoring & production troubleshooting",
+      "CI/CD & change validation"
     ]
   },
   "experience": {

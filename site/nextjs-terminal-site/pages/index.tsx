@@ -18,7 +18,6 @@ const About: NextPage<AboutPageProps> = ({ about }) => {
   const tagline = lang === 'zh' ? (about.tagline_zh || about.tagline) : about.tagline;
   const bio = lang === 'zh' ? (about.bio_zh || about.bio) : about.bio;
   const focus = lang === 'zh' && about.focus_zh.length ? about.focus_zh : about.focus;
-  const technologies = lang === 'zh' && about.technologies_zh.length ? about.technologies_zh : about.technologies;
   
 
   return (
@@ -82,7 +81,7 @@ const About: NextPage<AboutPageProps> = ({ about }) => {
       {/* Focus areas */}
       <section className="max-w-3xl mx-auto px-8 py-16">
         <h2 className="text-xs font-semibold text-[#919191] uppercase tracking-widest mb-8">
-          {T.section_focus}
+          {lang === 'zh' ? '核心技术能力' : 'Core technical competencies'}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {focus.map((area) => (
@@ -100,21 +99,7 @@ const About: NextPage<AboutPageProps> = ({ about }) => {
         <h2 className="text-xs font-semibold text-[#919191] uppercase tracking-widest mb-6">{lang==="zh"?"精选工程项目":"Selected engineering work"}</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           <Link className="border border-[#333] p-5 hover:border-[#19c37d]" href={localizedPath('/projects/portfolio/',lang)}><span className="text-white font-semibold">{lang==="zh"?"个人站点与 DNS 迁移":"Portfolio and DNS migration"}</span><p className="text-[#a0a0a0] text-sm mt-2">{lang==="zh"?"真实域名迁移和排障案例":"Custom domain and real DNS troubleshooting."}</p></Link>
-          <Link className="border border-[#333] p-5 hover:border-[#19c37d]" href={localizedPath('/projects/cloud-infrastructure-labs/',lang)}><span className="text-white font-semibold">Cloud Infrastructure Labs</span><p className="text-[#a0a0a0] text-sm mt-2">{lang==="zh"?"实验仓库 · 初始化阶段":"Hands-on lab repository · initialised."}</p></Link>
-        </div>
-      </section>
-      <div className="max-w-3xl mx-auto px-8"><div className="border-t border-[#1a1a1a]" /></div>
-      {/* Technologies */}
-      <section className="max-w-3xl mx-auto px-8 py-16">
-        <h2 className="text-xs font-semibold text-[#919191] uppercase tracking-widest mb-8">
-          {T.section_tech}
-        </h2>
-        <div className="flex flex-wrap gap-2">
-          {technologies.map((skill) => (
-            <span key={skill} className="bg-[#111] border border-[#222] text-[#a0a0a0] text-xs px-3 py-1.5 font-mono">
-              {skill}
-            </span>
-          ))}
+          <Link className="border border-[#333] p-5 hover:border-[#19c37d]" href={localizedPath('/projects/shift-roster-planner/',lang)}><span className="text-white font-semibold">Shift Roster Planner</span><p className="text-[#a0a0a0] text-sm mt-2">{lang === 'zh' ? '面向运维排班的自动化工具，含测试与设计取舍。' : 'An operations scheduling tool with tests and documented design trade-offs.'}</p></Link>
         </div>
       </section>
     </>
