@@ -21,15 +21,15 @@
     {
       "id": "infrastructure",
       "company": "CrimsonLogic Pte Ltd",
-      "start": null,
-      "end": "2026-11",
+      "start": "2025-06",
+      "end": "2026-12",
       "stage": "later"
     },
     {
       "id": "software",
       "company": "CrimsonLogic Pte Ltd",
       "start": "2021-05",
-      "end": null,
+      "end": "2025-05",
       "stage": "earlier"
     },
     {

@@ -15,19 +15,17 @@
     "infrastructure": {
       "role": "System Engineer",
       "bullets": [
-        "Developed self-service Ansible diagnostics for NOC operations.",
-        "Provisioned RHEL and Windows servers on Nutanix and VMware vSphere.",
-        "Supported staged OS patching, canary validation and post-change checks.",
-        "Responded to infrastructure alerts, executed approved changes and maintained runbooks and CMDB records."
+        "Developed and maintained self-service Ansible playbooks for the NOC, automating routine diagnostic checks previously done over SSH.",
+        "Provisioned and commissioned RHEL and Windows servers on Nutanix and VMware vSphere, verifying readiness prior to operational handover.",
+        "Executed OS patching in staged rollouts beginning with a canary group, with validation before and after each stage.",
+        "Responded to infrastructure alerts, carried out approved changes, and maintained runbooks and CMDB records."
       ]
     },
     "software": {
       "role": "Software Engineer",
       "bullets": [
-        "Supported GoBusiness/LicenceOne production services, including application, approval and payment workflows.",
-        "Investigated incidents using Nagios, Dynatrace, centralised logs and host logs; supported hotfix releases.",
-        "Delivered fixes and enhancements through pull requests, code reviews and CI/CD deployments to UAT and production.",
-        "Updated pipeline configuration to support application delivery."
+        "Handled production support and bug fixes for the GoBusiness licensing portal across application, approval, and payment flows; used metrics/monitoring, Nagios, Dynatrace, and centralized logging for root-cause analysis, accessed target hosts to review local logs when needed, isolated affected services during major incidents, and pushed hotfixes through to release.",
+        "Fixed bugs and shipped small feature enhancements independently, taking changes from branch and PR through code review to CI/CD deployment on UAT/PROD; tweaked pipeline config when needed to get fixes released."
       ]
     },
     "bosch": {
