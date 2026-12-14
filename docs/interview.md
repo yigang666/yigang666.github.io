@@ -190,7 +190,7 @@ Three GitHub Actions workflows handle the pipeline:
 **`deploy-pages.yml`** — triggers only when `build.yml` succeeds on `main`:
 1. Downloads the `out/` artifact
 2. Deploys to GitHub Pages using the official `actions/deploy-pages` action
-3. The site is live at `https://yigang666.github.io`
+3. The site is live at `https://liyigang.org`
 
 **`security-scan.yml`** — runs on every push to `main` and weekly on a cron schedule:
 1. CodeQL static analysis (JavaScript/TypeScript)

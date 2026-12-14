@@ -246,7 +246,7 @@ jobs:
 ## 7. GitHub Pages
 
 ### 是什么
-GitHub Pages 是 GitHub 提供的**免费静态网站托管服务**。你的仓库叫 `yigang666.github.io`，GitHub 会自动把它发布到 `https://yigang666.github.io`。
+GitHub Pages 是 GitHub 提供的**免费静态网站托管服务**。你的仓库叫 `yigang666.github.io`，默认地址为 `https://yigang666.github.io`，当前通过自定义域名 `https://liyigang.org` 对外提供服务。
 
 ### 限制
 - 只能托管**静态文件**（HTML/CSS/JS），不能运行服务器代码

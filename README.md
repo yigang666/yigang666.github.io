@@ -3,7 +3,7 @@
 A bilingual (EN/ZH) personal portfolio website for Yigang Li, Software Engineer based in Singapore.
 Built with Next.js static export and deployed to GitHub Pages.
 
-**Live:** https://yigang666.github.io
+**Live:** https://liyigang.org
 
 ---
 

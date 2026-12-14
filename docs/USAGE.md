@@ -216,7 +216,7 @@ Pipeline (~3–5 min total):
 git push
   → build.yml:        npm ci → npm run build → upload out/
   → deploy-pages.yml: download out/ → deploy to GitHub Pages
-  → https://yigang666.github.io updated
+  → https://liyigang.org updated
 ```
 
 Monitor: `https://github.com/yigang666/yigang666.github.io/actions`
