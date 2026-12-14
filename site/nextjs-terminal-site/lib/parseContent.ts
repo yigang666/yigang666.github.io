@@ -32,6 +32,7 @@ export interface ExperienceEntry {
   role: string;
   role_zh: string;
   period: string;
+  period_zh?: string;
   bullets: string[];
   bullets_zh: string[];
 }
@@ -41,6 +42,7 @@ export interface EducationEntry {
   degree: string;
   degree_zh: string;
   period: string;
+  period_zh?: string;
 }
 
 export interface Certification {
@@ -90,189 +92,32 @@ export interface SiteContent {
   blog: BlogPost[];
 }
 
-// --- Helpers ---
 
-function splitBySections(lines: string[], level: number): Record<string, string[]> {
-  const prefix = '#'.repeat(level) + ' ';
-  const deeper = '#'.repeat(level + 1);
-  const sections: Record<string, string[]> = {};
-  let current = '';
-
-  for (const line of lines) {
-    if (line.startsWith(prefix) && !line.startsWith(deeper)) {
-      current = line.slice(level + 1).trim();
-      sections[current] = [];
-    } else if (current) {
-      sections[current].push(line);
-    }
-  }
-
-  return sections;
-}
-
-function getValue(lines: string[], key: string): string {
-  for (const line of lines) {
-    const match = line.match(new RegExp(`^${key}:\\s*(.+)$`));
-    if (match) return match[1].trim();
-  }
+type Fact = {id:string; start:string|null; end:string|null; stage?:string|null};
+type Profile = {name:string;location:string;company:string;contact:Omit<ContactData,'phone'>;technologies:string[];experience:(Fact & {company:string})[];education:(Fact & {institution:string})[];certifications:Certification[];skillGroups:Record<string,string[]>;projects:(Omit<ProjectData,'description'|'description_zh'> & {id:string})[];blog:{slug:string;date:string;tags:string[]}[]};
+type Locale = {about:{role:string;location:string;tagline:string;bio:string;focus:string[]};experience:Record<string,{role:string;bullets:string[]}>;education:Record<string,{degree:string}>;skillLabels:Record<string,string>;languages:string[];projects:Record<string,{description:string}>;blog:Record<string,{title:string;summary:string}>};
+function readJson<T>(file:string):T {return JSON.parse(fs.readFileSync(file,'utf-8')) as T;}
+function requireValue<T>(map:Record<string,T>,id:string,kind:string):T {const value=map[id];if(!value)throw new Error('Missing '+kind+' content: '+id);return value;}
+function period(f:Fact,zh=false):string {
+  const fmt=(s:string)=>new Intl.DateTimeFormat(zh?'zh-CN':'en-SG',{year:'numeric',month:'short',timeZone:'UTC'}).format(new Date(s+'-01T00:00:00Z'));
+  if(f.start&&f.end)return fmt(f.start)+' – '+fmt(f.end);
+  if(f.start)return (zh?'始于 ':'From ')+fmt(f.start);
+  if(f.end)return (zh?'截至 ':'Until ')+fmt(f.end);
   return '';
 }
-
-/** English bullets: lines starting with "- " (excluding "- **" and "zh- ") */
-function getBullets(lines: string[]): string[] {
-  return lines
-    .filter(l => {
-      const t = l.trim();
-      return t.startsWith('- ') && !t.startsWith('- **') && !t.startsWith('zh-');
-    })
-    .map(l => l.trim().slice(2).trim());
-}
-
-/** Certifications: "- Name" or "- Name | https://url" */
-function getCertifications(lines: string[]): Certification[] {
-  return lines
-    .filter(l => l.trim().startsWith('- ') && !l.trim().startsWith('- **'))
-    .map(l => {
-      const text = l.trim().slice(2).trim();
-      const pipeIdx = text.indexOf(' | ');
-      if (pipeIdx !== -1) {
-        return { name: text.slice(0, pipeIdx).trim(), url: text.slice(pipeIdx + 3).trim() };
-      }
-      return { name: text };
-    });
-}
-
-/** Chinese bullets: lines starting with "zh- " */
-function getBulletsZh(lines: string[]): string[] {
-  return lines
-    .filter(l => l.trim().startsWith('zh- '))
-    .map(l => l.trim().slice(3).trim());
-}
-
-// --- Section parsers ---
-
-function parseAbout(lines: string[]): AboutData {
-  const sub = splitBySections(lines, 3);
+export function parseContent(filePath:string):SiteContent {
+  const root=path.dirname(filePath);
+  const p=readJson<Profile>(filePath), en=readJson<Locale>(path.join(root,'en.json')), zh=readJson<Locale>(path.join(root,'zh.json'));
+  const skills=(l:Locale)=>Object.entries(p.skillGroups).map(([id,items])=>requireValue(l.skillLabels,id,'skill label')+': '+items.join(', '));
   return {
-    name: getValue(lines, 'name'),
-    role: getValue(lines, 'role'),
-    role_zh: getValue(lines, 'role_zh'),
-    location: getValue(lines, 'location'),
-    location_zh: getValue(lines, 'location_zh'),
-    company: getValue(lines, 'company'),
-    bio: getValue(lines, 'bio'),
-    bio_zh: getValue(lines, 'bio_zh'),
-    tagline: getValue(lines, 'tagline'),
-    tagline_zh: getValue(lines, 'tagline_zh'),
-    focus: getBullets(sub['focus'] ?? []),
-    focus_zh: getBullets(sub['focus_zh'] ?? []),
-    technologies: getBullets(sub['technologies'] ?? []),
-    technologies_zh: getBullets(sub['technologies_zh'] ?? []),
+    about:{name:p.name,company:p.company,role:en.about.role,role_zh:zh.about.role,location:en.about.location,location_zh:zh.about.location,tagline:en.about.tagline,tagline_zh:zh.about.tagline,bio:en.about.bio,bio_zh:zh.about.bio,focus:en.about.focus,focus_zh:zh.about.focus,technologies:p.technologies,technologies_zh:p.technologies},
+    contact:{...p.contact,phone:''},
+    resume:{experience:p.experience.map(f=>{const a=requireValue(en.experience,f.id,'English experience'),b=requireValue(zh.experience,f.id,'Chinese experience');return {company:f.company,role:a.role,role_zh:b.role,period:period(f),period_zh:period(f,true),bullets:a.bullets,bullets_zh:b.bullets};}),
+    education:p.education.map(f=>({institution:f.institution,period:period(f),period_zh:period(f,true),degree:requireValue(en.education,f.id,'English education').degree,degree_zh:requireValue(zh.education,f.id,'Chinese education').degree})),
+    skills:{technical:skills(en),technical_zh:skills(zh),certifications:p.certifications,languages:en.languages,languages_zh:zh.languages}},
+    projects:p.projects.map(f=>({...f,description:requireValue(en.projects,f.id,'English project').description,description_zh:requireValue(zh.projects,f.id,'Chinese project').description})),
+    blog:p.blog.map(f=>{const a=en.blog[f.slug],b=zh.blog[f.slug];if(!a&&!b)throw new Error('Missing blog title: '+f.slug);return {...f,title:(a||b).title,title_zh:(b||a).title,summary:(a||b).summary,summary_zh:(b||a).summary,hasBody:['.md','.en.md','.zh.md'].some(ext=>fs.existsSync(path.join(getBlogDir(),f.slug+ext)))};})
   };
 }
-
-function parseContact(lines: string[]): ContactData {
-  return {
-    email: getValue(lines, 'email'),
-    phone: getValue(lines, 'phone'),
-    linkedin: getValue(lines, 'linkedin'),
-    github: getValue(lines, 'github'),
-  };
-}
-
-function parseResume(lines: string[]): ResumeSection {
-  const sub = splitBySections(lines, 3);
-
-  const expEntries = splitBySections(sub['experience'] ?? [], 4);
-  const experience: ExperienceEntry[] = Object.entries(expEntries).map(
-    ([company, el]) => ({
-      company,
-      role: getValue(el, 'role'),
-      role_zh: getValue(el, 'role_zh'),
-      period: getValue(el, 'period'),
-      bullets: getBullets(el),
-      bullets_zh: getBulletsZh(el),
-    })
-  );
-
-  const eduEntries = splitBySections(sub['education'] ?? [], 4);
-  const education: EducationEntry[] = Object.entries(eduEntries).map(
-    ([institution, el]) => ({
-      institution,
-      degree: getValue(el, 'degree'),
-      degree_zh: getValue(el, 'degree_zh'),
-      period: getValue(el, 'period'),
-    })
-  );
-
-  const skillSections = splitBySections(sub['skills'] ?? [], 4);
-  const skills = {
-    technical: getBullets(skillSections['technical'] ?? []),
-    technical_zh: getBullets(skillSections['technical_zh'] ?? []),
-    certifications: getCertifications(skillSections['certifications'] ?? []),
-    languages: getBullets(skillSections['languages'] ?? []),
-    languages_zh: getBullets(skillSections['languages_zh'] ?? []),
-  };
-
-  return { experience, education, skills };
-}
-
-function parseProjects(lines: string[]): ProjectData[] {
-  const entries = splitBySections(lines, 3);
-  return Object.entries(entries).map(([name, el]) => {
-    const urlVal = getValue(el, 'url');
-    const techVal = getValue(el, 'tech');
-    return {
-      name,
-      status: (getValue(el, 'status') as ProjectData['status']) || 'INTERNAL',
-      url: urlVal || null,
-      description: getValue(el, 'description'),
-      description_zh: getValue(el, 'description_zh'),
-      tech: techVal ? techVal.split(',').map(t => t.trim()) : [],
-    };
-  });
-}
-
-function parseBlog(lines: string[]): BlogPost[] {
-  const entries = splitBySections(lines, 3);
-  return Object.entries(entries).map(([title, el]) => {
-    const tagsVal = getValue(el, 'tags');
-    const slugVal = getValue(el, 'slug');
-    const slug = slugVal || null;
-    return {
-      title,
-      title_zh: getValue(el, 'title_zh'),
-      date: getValue(el, 'date'),
-      tags: tagsVal ? tagsVal.split(',').map(t => t.trim()) : [],
-      summary: getValue(el, 'summary'),
-      summary_zh: getValue(el, 'summary_zh'),
-      slug,
-      hasBody: slug ? fs.existsSync(path.join(getBlogDir(), `${slug}.md`)) : false,
-    };
-  });
-}
-
-// --- Public API ---
-
-export function parseContent(filePath: string): SiteContent {
-  const raw = fs.readFileSync(filePath, 'utf-8');
-  const lines = raw.split('\n');
-  const sections = splitBySections(lines, 2);
-
-  return {
-    about: parseAbout(sections['about'] ?? []),
-    contact: parseContact(sections['contact'] ?? []),
-    resume: parseResume(sections['resume'] ?? []),
-    projects: parseProjects(sections['projects'] ?? []),
-    blog: parseBlog(sections['blog'] ?? []),
-  };
-}
-
-export function getContentPath(): string {
-  return path.join(process.cwd(), '..', '..', 'content', 'content.md');
-}
-
-/** Directory holding full article bodies: content/blog/<slug>.md */
-export function getBlogDir(): string {
-  return path.join(process.cwd(), '..', '..', 'content', 'blog');
-}
+export function getContentPath():string {return path.join(process.cwd(),'..','..','content','profile.json');}
+export function getBlogDir():string {return path.join(process.cwd(),'..','..','content','blog');}

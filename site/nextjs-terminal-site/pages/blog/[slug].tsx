@@ -10,9 +10,10 @@ interface ArticlePageProps {
   htmlEn: string;
   htmlZh: string;
   hasEnglish: boolean;
+  hasChinese: boolean;
 }
 
-const ArticlePage: NextPage<ArticlePageProps> = ({ post, htmlEn, htmlZh, hasEnglish }) => {
+const ArticlePage: NextPage<ArticlePageProps> = ({ post, htmlEn, htmlZh, hasEnglish, hasChinese }) => {
   const { lang } = useLang();
   const T = t[lang].blog;
   const title = lang === 'zh' ? (post.title_zh || post.title) : post.title;
@@ -39,7 +40,7 @@ const ArticlePage: NextPage<ArticlePageProps> = ({ post, htmlEn, htmlZh, hasEngl
             ))}
           </div>
 
-          {lang === "en" && !hasEnglish && <p className="text-[#a0a0a0] mb-4">This article is currently available in Chinese only.</p>}<div lang={lang==="en"&&!hasEnglish?"zh-CN":undefined} className="article-body" dangerouslySetInnerHTML={{ __html: html }} />
+          {lang === "en" && !hasEnglish && <p className="text-[#a0a0a0] mb-4">This article is currently available in Chinese only.</p>}{lang === "zh" && !hasChinese && <p className="text-[#a0a0a0] mb-4">本文目前仅提供英文版本。</p>}<div lang={lang==="en"&&!hasEnglish?"zh-CN":lang==="zh"&&!hasChinese?"en":undefined} className="article-body" dangerouslySetInnerHTML={{ __html: html }} />
         </article>
 
         <div className="border-t border-[#1a1a1a] mt-16 pt-8">
@@ -65,7 +66,7 @@ export const getStaticProps: GetStaticProps<ArticlePageProps> = async ({ params 
   const content = parseContent(getContentPath());
   const post = content.blog.find(p => p.slug === slug);
   if (!post || !post.hasBody) return { notFound: true };
-  return { props: { post, hasEnglish: hasArticleLang(slug,'en'), htmlEn: getArticleHtml(slug, 'en'), htmlZh: getArticleHtml(slug, 'zh') } };
+  return { props: { post, hasEnglish: hasArticleLang(slug,'en'), hasChinese: hasArticleLang(slug,'zh'), htmlEn: getArticleHtml(slug, 'en'), htmlZh: getArticleHtml(slug, 'zh') } };
 };
 
 export default ArticlePage;

@@ -1,143 +1,31 @@
-# yigang666 — Personal Portfolio
+# liyigang.org — Engineering Portfolio
 
-A bilingual (EN/ZH) personal portfolio website for Yigang Li, Software Engineer based in Singapore.
-Built with Next.js static export and deployed to GitHub Pages.
+Bilingual portfolio for Yigang Li, a system engineer in Singapore with a software engineering background. Live: https://liyigang.org
 
-**Live:** https://liyigang.org
+## Production architecture
 
----
+Next.js static export → GitHub Actions build → GitHub Pages; Cloudflare manages the custom domain and DNS. The container and Terraform files are optional experiments, not the production runtime.
 
-## Overview
+## Language routes
 
-Five pages — About, Resume, Projects, Blog, Contact — with a language toggle in the navbar.
-All content is driven by a single Markdown file (`content/content.md`). Edit it, push, and the site updates automatically.
+English is the default at `/`, `/resume/`, `/projects/`, `/blog/`, `/contact/`. Chinese uses the corresponding `/zh/` paths. URLs determine language at build time; no browser preference overrides shared links.
 
----
+## Updating content
 
-## Architecture
+- `content/profile.json`: shared identity, contact links, employment and education dates, certification, technologies, project links and article metadata.
+- `content/en.json`: English copy keyed by stable IDs.
+- `content/zh.json`: Chinese copy keyed by the same IDs.
+- `content/blog/<slug>.en.md`, `<slug>.zh.md`: optional independent translations. Legacy `<slug>.md` is Chinese.
 
-```
-content/content.md  ──(parsed at build time)──▶  Next.js getStaticProps
-                                                         │
-                                              ┌──────────▼──────────┐
-                                              │   Static HTML/CSS/JS │
-                                              │       (out/)         │
-                                              └──────────┬──────────┘
-                                                         │
-                                              GitHub Pages CDN
-```
+Edit factual data once, edit translations separately, and run the build. Missing required translations for core pages fail the build. The blog supports single-language posts with explicit fallback notices.
 
-```
-GitHub Actions CI/CD
-  build.yml          →  npm ci → next build → upload out/
-  deploy-pages.yml   →  download out/ → deploy to GitHub Pages
-  security-scan.yml  →  CodeQL + npm audit + Trivy (on push + weekly)
-```
-
----
-
-## Project Structure
-
-```
-yigang666/
-├── content/
-│   └── content.md                 ← ✏️  ALL site content (EN + ZH)
-├── site/nextjs-terminal-site/
-│   ├── pages/                     About, Resume, Projects, Blog, Contact
-│   ├── components/                Navbar, Layout, Footer
-│   ├── lib/
-│   │   ├── parseContent.ts        Parses content.md into typed data
-│   │   └── i18n.tsx               Language context + UI translations
-│   └── styles/globals.css
-├── .github/workflows/             build.yml, deploy-pages.yml, security-scan.yml
-├── config/services.yaml           External service URLs
-├── scripts/                       load-config.sh, deploy.sh
-├── terraform/                     Cloudflare DNS (optional custom domain)
-├── Dockerfile                     Multi-stage build (Node → Nginx)
-└── docs/
-    ├── USAGE.md                   How to run, update content, and deploy
-    └── interview.md               Project intro + technical Q&A
-```
-
----
-
-## Content System
-
-All five pages read from `content/content.md` at build time. No code changes required for content updates.
-
-**Add a new project:**
-```markdown
-### project-name
-status: LIVE
-url: https://github.com/yourname/project-name
-description: English description.
-description_zh: 中文描述。
-tech: Go, Docker, Kubernetes
-```
-
-**Add a blog post:**
-```markdown
-### Post Title
-title_zh: 中文标题
-date: 2025-03-15
-tags: DevOps, Linux
-summary: English summary.
-summary_zh: 中文摘要。
-```
-
----
-
-## Bilingual Support
-
-The navbar has an `EN · 中` toggle. Language preference is saved in `localStorage`.
-
-- **UI labels** — defined in `lib/i18n.tsx`
-- **Dynamic content** — `_zh` field variants in `content.md` (e.g. `bio_zh:`, `description_zh:`)
-- **Fallback** — if a `_zh` field is missing, the English value is shown
-
----
-
-## Local Development
+## Development
 
 ```bash
 cd site/nextjs-terminal-site
-npm install
+npm ci
 npm run dev
-# open http://localhost:3000
+npm run build
 ```
 
-Content changes require a dev server restart (parsed at build time).
-
----
-
-## CI/CD Pipeline
-
-| Workflow | Trigger | Steps |
-|----------|---------|-------|
-| `build.yml` | push / PR to `main` | npm ci → next build → upload `out/` |
-| `deploy-pages.yml` | after build succeeds on `main` | download `out/` → deploy to GitHub Pages |
-| `security-scan.yml` | push to `main` + weekly cron | CodeQL → npm audit → Trivy |
-
----
-
-## Tech Stack
-
-| | |
-|---|---|
-| Framework | Next.js 14 (static export, Pages Router) |
-| Language | TypeScript (strict mode) |
-| Styling | TailwindCSS 3 + Inter font |
-| i18n | React Context + localStorage |
-| CI/CD | GitHub Actions |
-| Hosting | GitHub Pages |
-| Container | Docker + Nginx Alpine |
-| IaC | Terraform module for optional Cloudflare DNS / custom domain (not yet applied) |
-| Security | CodeQL + Trivy + npm audit |
-
----
-
-## Security
-
-- No secrets in source — all tokens in GitHub Secrets
-- Fully static — no server, no attack surface at runtime
-- Automated scanning on every push and weekly
+The static export is `out/`. Pull requests run Build; successful main builds deploy to GitHub Pages. Do not apply Terraform against the live domain without first reconciling existing DNS state.

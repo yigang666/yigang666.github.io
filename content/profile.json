@@ -1,0 +1,152 @@
+{
+  "name": "Yigang Li",
+  "location": "Singapore",
+  "company": "",
+  "contact": {
+    "email": "lyg19960729@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/yigang-li",
+    "github": "https://github.com/yigang666"
+  },
+  "technologies": [
+    "RHEL / Linux",
+    "Windows Server",
+    "Ansible",
+    "Nutanix / VMware vSphere",
+    "Bash / Python",
+    "GitHub Actions / Jenkins",
+    "Dynatrace / Nagios",
+    "Java / SQL"
+  ],
+  "experience": [
+    {
+      "id": "infrastructure",
+      "company": "CrimsonLogic Pte Ltd",
+      "start": null,
+      "end": "2026-11",
+      "stage": "later"
+    },
+    {
+      "id": "software",
+      "company": "CrimsonLogic Pte Ltd",
+      "start": "2021-05",
+      "end": null,
+      "stage": "earlier"
+    },
+    {
+      "id": "bosch",
+      "company": "Robert Bosch (SEA) Pte Ltd",
+      "start": "2019-12",
+      "end": "2020-04",
+      "stage": null
+    }
+  ],
+  "education": [
+    {
+      "id": "smu",
+      "institution": "Singapore Management University",
+      "start": "2016-07",
+      "end": "2020-05"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "RHCSA",
+      "url": "https://rhtapps.redhat.com/verify?certId=250-058-419"
+    }
+  ],
+  "skillGroups": {
+    "production": [
+      "RHEL",
+      "Windows Server",
+      "Nutanix",
+      "VMware vSphere",
+      "Ansible"
+    ],
+    "application": [
+      "Java",
+      "SQL",
+      "Dynatrace",
+      "Nagios",
+      "Git",
+      "Jenkins"
+    ],
+    "labs": [
+      "GitHub Actions",
+      "Docker"
+    ],
+    "learning": [
+      "Terraform",
+      "Kubernetes"
+    ]
+  },
+  "projects": [
+    {
+      "id": "yigang666.github.io",
+      "name": "yigang666.github.io",
+      "status": "LIVE",
+      "url": "https://github.com/yigang666/yigang666.github.io",
+      "tech": [
+        "Next.js",
+        "TypeScript",
+        "GitHub Actions",
+        "GitHub Pages",
+        "Cloudflare DNS"
+      ]
+    },
+    {
+      "id": "thought-engine",
+      "name": "thought-engine",
+      "status": "SOURCE",
+      "url": "https://github.com/yigang666/thought-engine",
+      "tech": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "pytest"
+      ]
+    },
+    {
+      "id": "Shift-Roster-Planner",
+      "name": "Shift-Roster-Planner",
+      "status": "SOURCE",
+      "url": "https://github.com/yigang666/Shift-Roster-Planner",
+      "tech": [
+        "Python",
+        "Streamlit",
+        "pytest"
+      ]
+    }
+  ],
+  "blog": [
+    {
+      "slug": "cicd-github-actions",
+      "date": "2026-11-24",
+      "tags": [
+        "CI/CD",
+        "GitHub Actions",
+        "Next.js",
+        "DevOps"
+      ]
+    },
+    {
+      "slug": "rhcsa-study-notes",
+      "date": "2026-11-24",
+      "tags": [
+        "Linux",
+        "RHCSA",
+        "Red Hat",
+        "Certification"
+      ]
+    },
+    {
+      "slug": "dynatrace-apm-java",
+      "date": "2026-11-24",
+      "tags": [
+        "Dynatrace",
+        "Java",
+        "Monitoring",
+        "APM"
+      ]
+    }
+  ]
+}

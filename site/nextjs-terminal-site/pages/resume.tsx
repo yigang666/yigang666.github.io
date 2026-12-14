@@ -76,7 +76,7 @@ const ResumePage: NextPage<ResumePageProps> = ({ resume, contact }) => {
                 <div key={i} className="border-l border-[#222] pl-6">
                   <div className="flex flex-wrap gap-2 items-baseline justify-between mb-1">
                     <h3 className="text-white font-semibold text-base">{exp.company}</h3>
-                    <span className="text-[#919191] text-xs font-mono ml-4 flex-shrink-0">{exp.period}</span>
+                    <span className="text-[#919191] text-xs font-mono ml-4 flex-shrink-0">{lang === 'zh' ? (exp.period_zh || exp.period) : exp.period}</span>
                   </div>
                   <p className="text-[#19c37d] text-sm mb-3">{role}</p>
                   <ul className="space-y-1.5">
@@ -105,7 +105,7 @@ const ResumePage: NextPage<ResumePageProps> = ({ resume, contact }) => {
                 <div key={i} className="border-l border-[#222] pl-6">
                   <div className="flex flex-wrap gap-2 items-baseline justify-between mb-1">
                     <h3 className="text-white font-semibold text-base">{edu.institution}</h3>
-                    <span className="text-[#919191] text-xs font-mono ml-4 flex-shrink-0">{edu.period}</span>
+                    <span className="text-[#919191] text-xs font-mono ml-4 flex-shrink-0">{lang === 'zh' ? (edu.period_zh || edu.period) : edu.period}</span>
                   </div>
                   <p className="text-[#a0a0a0] text-sm">{degree}</p>
                 </div>
