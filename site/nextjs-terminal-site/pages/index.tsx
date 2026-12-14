@@ -2,7 +2,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import type { GetStaticProps, NextPage } from 'next';
 import { parseContent, getContentPath, type AboutData, type ContactData } from '../lib/parseContent';
-import { useLang, t } from '../lib/i18n';
+import { useLang, t, localizedPath } from '../lib/i18n';
 
 interface AboutPageProps {
   about: AboutData;
@@ -19,7 +19,7 @@ const About: NextPage<AboutPageProps> = ({ about }) => {
   const bio = lang === 'zh' ? (about.bio_zh || about.bio) : about.bio;
   const focus = lang === 'zh' && about.focus_zh.length ? about.focus_zh : about.focus;
   const technologies = lang === 'zh' && about.technologies_zh.length ? about.technologies_zh : about.technologies;
-  const givenName = about.name.split(' ')[0] || about.name;
+  
 
   return (
     <>
@@ -40,29 +40,29 @@ const About: NextPage<AboutPageProps> = ({ about }) => {
               {tagline || `${role} · ${location}`}
             </p>
             <h1 className="text-5xl font-bold text-white mb-6 tracking-tight leading-tight">
-              {T.greeting} {givenName}
+              {about.name}
             </h1>
-            <p className="text-lg text-[#a0a0a0] leading-relaxed mb-10">
+            <p className="text-xl font-semibold text-[#d4d4d4] mb-4">{role}</p><p className="text-lg text-[#a0a0a0] leading-relaxed mb-10">
               {bio}
             </p>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-3">
               <Link
-                href="/resume"
+                href={localizedPath("/resume/",lang)}
                 className="px-5 py-2.5 bg-white text-black text-sm font-semibold hover:bg-gray-100 transition-colors"
               >
                 {T.cta_resume}
               </Link>
               <Link
-                href="/contact"
+                href={localizedPath("/projects/",lang)}
                 className="px-5 py-2.5 border border-[#2a2a2a] text-[#f5f5f5] text-sm font-medium hover:border-[#3a3a3a] hover:bg-[#111] transition-colors"
               >
-                {T.cta_contact}
+                {t[lang].nav.projects}
               </Link>
             </div>
           </div>
 
           {/* Photo */}
-          <div className="flex-shrink-0 w-56 mt-10 md:mt-14">
+          <div className="flex-shrink-0 w-44 md:w-56 mt-10 md:mt-14">
             <div className="overflow-hidden rounded-3xl" style={{ aspectRatio: '3 / 4' }}>
               <img
                 src="/selfie.jpg"
@@ -80,7 +80,7 @@ const About: NextPage<AboutPageProps> = ({ about }) => {
 
       {/* Focus areas */}
       <section className="max-w-3xl mx-auto px-8 py-16">
-        <h2 className="text-xs font-semibold text-[#555] uppercase tracking-widest mb-8">
+        <h2 className="text-xs font-semibold text-[#919191] uppercase tracking-widest mb-8">
           {T.section_focus}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -97,7 +97,7 @@ const About: NextPage<AboutPageProps> = ({ about }) => {
 
       {/* Technologies */}
       <section className="max-w-3xl mx-auto px-8 py-16">
-        <h2 className="text-xs font-semibold text-[#555] uppercase tracking-widest mb-8">
+        <h2 className="text-xs font-semibold text-[#919191] uppercase tracking-widest mb-8">
           {T.section_tech}
         </h2>
         <div className="flex flex-wrap gap-2">

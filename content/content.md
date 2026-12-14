@@ -5,15 +5,15 @@
 ## about
 
 name: Yigang Li
-role: Software Engineer
-role_zh: 软件工程师
+role: System Engineer | IT Infrastructure & Operations
+role_zh: 系统工程师 | IT 基础设施与运维
 location: Singapore
 location_zh: 新加坡
-tagline: Software Engineer, targeting Cloud & Infrastructure / DevOps · Singapore
-tagline_zh: 软件工程师，目标方向为云与基础设施 / DevOps · 新加坡
-company: CrimsonLogic Pte Ltd
-bio: Software engineer in Singapore. Day-to-day work covers incident response under existing SOPs and SLAs, deployments across SIT, UAT, and production, and application performance monitoring with Dynatrace.
-bio_zh: 新加坡的软件工程师。日常工作包括按既定 SOP 与 SLA 处理事故响应，协调 SIT、UAT 与生产环境的部署，以及使用 Dynatrace 进行应用性能监控。
+tagline: Singapore · RHCSA certified · Cloud & Infrastructure / DevOps
+tagline_zh: 新加坡 · RHCSA 认证 · 云与基础设施 / DevOps
+company: 
+bio: System engineer with a software engineering background and hands-on infrastructure operations experience across Linux, Windows, virtualisation, automation and production incident response. Seeking Cloud Infrastructure and DevOps opportunities in Singapore.
+bio_zh: 具有软件开发背景与基础设施运维实践经验的系统工程师，涉及 Linux、Windows、虚拟化、自动化及生产故障处理。关注新加坡云基础设施与 DevOps 岗位。
 
 ### focus
 - Infrastructure Reliability
@@ -28,39 +28,31 @@ bio_zh: 新加坡的软件工程师。日常工作包括按既定 SOP 与 SLA �
 - 事故响应
 
 ### technologies
-- Linux
-- Bash
-- Python
-- Docker
-- Nginx
-- GitHub Actions
-- Jenkins
-- Dynatrace
-- Java
-- SQL
-- Terraform (learning · DNS module only)
-- Next.js
+- RHEL / Linux
+- Windows Server
+- Ansible
+- Nutanix / VMware vSphere
+- Bash / Python
+- GitHub Actions / Jenkins
+- Dynatrace / Nagios
+- Java / SQL
 
 ### technologies_zh
-- Linux
-- Bash
-- Python
-- Docker
-- Nginx
-- GitHub Actions
-- Jenkins
-- Dynatrace
-- Java
-- SQL
-- Terraform（学习中 · 仅 DNS 模块）
-- Next.js
+- RHEL / Linux
+- Windows Server
+- Ansible
+- Nutanix / VMware vSphere
+- Bash / Python
+- GitHub Actions / Jenkins
+- Dynatrace / Nagios
+- Java / SQL
 
 ---
 
 ## contact
 
 email: lyg19960729@gmail.com
-phone: +65 8839 5081
+phone: 
 linkedin: https://www.linkedin.com/in/yigang-li
 github: https://github.com/yigang666
 
@@ -70,18 +62,31 @@ github: https://github.com/yigang666
 
 ### experience
 
-#### CrimsonLogic Pte Ltd
+#### CrimsonLogic Pte Ltd — Infrastructure Operations
+role: System Engineer
+role_zh: 系统工程师
+period: Later role · ended Nov 2026
+- Developed self-service Ansible diagnostics for NOC operations.
+zh- 为 NOC 运维开发自助式 Ansible 诊断工具。
+- Provisioned RHEL and Windows servers on Nutanix and VMware vSphere.
+zh- 在 Nutanix 和 VMware vSphere 上部署 RHEL 与 Windows 服务器。
+- Supported staged OS patching, canary validation and post-change checks.
+zh- 支持分阶段操作系统补丁更新、金丝雀验证与变更后检查。
+- Responded to infrastructure alerts, executed approved changes and maintained runbooks and CMDB records.
+zh- 处理基础设施告警、执行经批准的变更，并维护运维手册及 CMDB 记录。
+
+#### CrimsonLogic Pte Ltd — Application Engineering
 role: Software Engineer
 role_zh: 软件工程师
-period: May 2021 – Present
-- Managed incident response following established SOPs and SLAs to ensure service continuity
-zh- 遵循既定 SOP 和 SLA 处理事故响应，确保服务连续性
-- Utilized Dynatrace for application performance monitoring and proactive issue detection
-zh- 使用 Dynatrace 进行应用性能监控与主动问题发现
-- Performed bug fixing and coordinated deployments across SIT, UAT, and production environments
-zh- 修复缺陷并协调 SIT、UAT 与生产环境的部署工作
-- Conducted sanity testing post-deployment to validate system functionality
-zh- 执行部署后健全性测试以验证系统功能
+period: Earlier role · from May 2021
+- Supported GoBusiness/LicenceOne production services, including application, approval and payment workflows.
+zh- 支持 GoBusiness/LicenceOne 生产服务，包括申请、审批和支付流程。
+- Investigated incidents using Nagios, Dynatrace, centralised logs and host logs; supported hotfix releases.
+zh- 使用 Nagios、Dynatrace、集中日志及主机日志排查故障，并支持紧急修复发布。
+- Delivered fixes and enhancements through pull requests, code reviews and CI/CD deployments to UAT and production.
+zh- 通过拉取请求、代码审查与 CI/CD 交付修复和功能改进至 UAT 及生产环境。
+- Updated pipeline configuration to support application delivery.
+zh- 更新流水线配置以支持应用交付。
 
 #### Robert Bosch (SEA) Pte Ltd
 role: Software Engineer (Internship)
@@ -104,32 +109,14 @@ period: July 2016 – May 2020
 ### skills
 
 #### technical
-- Linux
-- Bash
-- Python
-- Docker
-- Nginx
-- GitHub Actions
-- Jenkins
-- Dynatrace
-- Java
-- SQL
-- Terraform (learning · DNS module only)
-- Next.js
+- Production: RHEL, Windows Server, Nutanix, VMware vSphere, Ansible, incident response, patching
+- Application engineering: Java, SQL, Dynatrace, Nagios, Git, Jenkins
+- Personal labs: GitHub Actions, Docker, Terraform (learning), Kubernetes (learning)
 
 #### technical_zh
-- Linux
-- Bash
-- Python
-- Docker
-- Nginx
-- GitHub Actions
-- Jenkins
-- Dynatrace
-- Java
-- SQL
-- Terraform（学习中 · 仅 DNS 模块）
-- Next.js
+- 生产运维：RHEL、Windows Server、Nutanix、VMware vSphere、Ansible、故障响应、补丁管理
+- 应用工程：Java、SQL、Dynatrace、Nagios、Git、Jenkins
+- 个人实验：GitHub Actions、Docker、Terraform（学习中）、Kubernetes（学习中）
 
 #### certifications
 - RHCSA | https://rhtapps.redhat.com/verify?certId=250-058-419
@@ -149,9 +136,9 @@ period: July 2016 – May 2020
 ### yigang666.github.io
 status: LIVE
 url: https://github.com/yigang666/yigang666.github.io
-description: Personal portfolio. GitHub Actions is split into Build and Deploy, the Docker image is multi-stage (Node build, Nginx serve), and security-scan.yml runs CodeQL, npm audit, and Trivy. Includes a Terraform module for optional Cloudflare DNS / custom domain (not yet applied).
-description_zh: 个人作品集。GitHub Actions 拆分为 Build 与 Deploy，Docker 镜像为多阶段构建（Node 构建、Nginx 托管），security-scan.yml 运行 CodeQL、npm audit 与 Trivy。包含用于可选 Cloudflare DNS / 自定义域名的 Terraform 模块（尚未 apply）。
-tech: Next.js, TypeScript, GitHub Actions, Docker, Nginx, Terraform
+description: Bilingual technical portfolio hosted on GitHub Pages with automated static builds, a custom domain, DNS and HTTPS. See the case study for the migration and troubleshooting.
+description_zh: 使用 GitHub Pages 托管的双语技术作品集，包含自动静态构建、独立域名、DNS 与 HTTPS；案例记录迁移及排障。
+tech: Next.js, TypeScript, GitHub Actions, GitHub Pages, Cloudflare DNS
 
 ### thought-engine
 status: SOURCE

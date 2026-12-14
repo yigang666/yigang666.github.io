@@ -1,7 +1,8 @@
+import Link from 'next/link';
 import Head from 'next/head';
 import type { GetStaticProps, NextPage } from 'next';
 import { parseContent, getContentPath, type ProjectData } from '../lib/parseContent';
-import { useLang, t } from '../lib/i18n';
+import { useLang, t, localizedPath } from '../lib/i18n';
 
 interface ProjectsPageProps {
   projects: ProjectData[];
@@ -31,11 +32,11 @@ const Projects: NextPage<ProjectsPageProps> = ({ projects }) => {
                 className="bg-[#111] border border-[#1e1e1e] p-6 flex flex-col hover:border-[#2a2a2a] transition-colors"
               >
                 <div className="flex items-start justify-between mb-3">
-                  <h3 className="text-white font-semibold text-sm leading-snug font-mono">{project.name}</h3>
+                  <h3 className="text-white font-semibold text-sm leading-snug font-mono">{project.name === "yigang666.github.io" ? "liyigang.org" : project.name}</h3>
                   <span className={`text-xs px-2 py-0.5 font-mono ml-3 flex-shrink-0 ${
                     project.status === 'LIVE'
                       ? 'text-[#19c37d] border border-[#19c37d]/30 bg-[#19c37d]/5'
-                      : 'text-[#555] border border-[#222]'
+                      : 'text-[#919191] border border-[#222]'
                   }`}>
                     {project.status === 'LIVE'
                       ? 'LIVE'
@@ -49,10 +50,11 @@ const Projects: NextPage<ProjectsPageProps> = ({ projects }) => {
 
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {project.tech.map(tech => (
-                    <span key={tech} className="text-[#555] text-xs px-2 py-0.5 bg-[#0a0a0a] border border-[#1a1a1a] font-mono">{tech}</span>
+                    <span key={tech} className="text-[#919191] text-xs px-2 py-0.5 bg-[#0a0a0a] border border-[#1a1a1a] font-mono">{tech}</span>
                   ))}
                 </div>
 
+                {project.name === "yigang666.github.io" && <Link href={localizedPath("/projects/portfolio/",lang)} className="text-[#19c37d] text-sm mb-3">{lang==="zh"?"查看迁移案例":"Read case study"} →</Link>}
                 {project.url ? (
                   <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-[#a0a0a0] hover:text-white text-xs transition-colors flex items-center gap-1">
                     {T.github} <span className="text-[#333]">↗</span>

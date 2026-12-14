@@ -26,8 +26,8 @@ const ResumePage: NextPage<ResumePageProps> = ({ resume, contact }) => {
 
         {/* Header */}
         <div className="mb-16">
-          <h1 className="text-4xl font-bold text-white tracking-tight mb-3">{T.title}</h1>
-          <div className="flex gap-4 flex-wrap">
+          <h1 className="text-4xl font-bold text-white tracking-tight mb-3">Yigang Li — {T.title}</h1><p className="text-[#a0a0a0] mb-4">{lang === "zh" ? "系统工程师 · RHCSA · 新加坡" : "System Engineer · RHCSA · Singapore"}</p><button type="button" onClick={()=>window.print()} className="border border-[#555] px-4 py-2 mb-5 print:hidden">{lang === "zh" ? "打印 / 保存 PDF" : "Print / Save as PDF"}</button>
+          <div className="flex gap-4 flex-wrap items-center">
             <a href={`mailto:${contact.email}`} className="text-[#a0a0a0] hover:text-white text-sm transition-colors">
               {contact.email}
             </a>
@@ -35,14 +35,13 @@ const ResumePage: NextPage<ResumePageProps> = ({ resume, contact }) => {
             <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="text-[#a0a0a0] hover:text-white text-sm transition-colors">
               LinkedIn
             </a>
-            <span className="text-[#333]">·</span>
-            <span className="text-[#a0a0a0] text-sm">{contact.phone}</span>
+            
           </div>
         </div>
 
         {skills.certifications.length > 0 && (
           <section className="mb-16">
-            <h2 className="text-xs font-semibold text-[#555] uppercase tracking-widest mb-8">{T.certifications}</h2>
+            <h2 className="text-xs font-semibold text-[#919191] uppercase tracking-widest mb-8">{T.certifications}</h2>
             <div className="flex flex-wrap gap-2">
               {skills.certifications.map((cert: Certification) =>
                 cert.url ? (
@@ -68,16 +67,16 @@ const ResumePage: NextPage<ResumePageProps> = ({ resume, contact }) => {
 
         {/* Experience */}
         <section className="mb-16">
-          <h2 className="text-xs font-semibold text-[#555] uppercase tracking-widest mb-8">{T.experience}</h2>
+          <h2 className="text-xs font-semibold text-[#919191] uppercase tracking-widest mb-8">{T.experience}</h2>
           <div className="space-y-10">
             {experience.map((exp, i) => {
               const role = lang === 'zh' ? (exp.role_zh || exp.role) : exp.role;
               const bullets = lang === 'zh' && exp.bullets_zh.length ? exp.bullets_zh : exp.bullets;
               return (
                 <div key={i} className="border-l border-[#222] pl-6">
-                  <div className="flex items-baseline justify-between mb-1">
+                  <div className="flex flex-wrap gap-2 items-baseline justify-between mb-1">
                     <h3 className="text-white font-semibold text-base">{exp.company}</h3>
-                    <span className="text-[#555] text-xs font-mono ml-4 flex-shrink-0">{exp.period}</span>
+                    <span className="text-[#919191] text-xs font-mono ml-4 flex-shrink-0">{exp.period}</span>
                   </div>
                   <p className="text-[#19c37d] text-sm mb-3">{role}</p>
                   <ul className="space-y-1.5">
@@ -98,15 +97,15 @@ const ResumePage: NextPage<ResumePageProps> = ({ resume, contact }) => {
 
         {/* Education */}
         <section className="mb-16">
-          <h2 className="text-xs font-semibold text-[#555] uppercase tracking-widest mb-8">{T.education}</h2>
+          <h2 className="text-xs font-semibold text-[#919191] uppercase tracking-widest mb-8">{T.education}</h2>
           <div className="space-y-6">
             {education.map((edu, i) => {
               const degree = lang === 'zh' ? (edu.degree_zh || edu.degree) : edu.degree;
               return (
                 <div key={i} className="border-l border-[#222] pl-6">
-                  <div className="flex items-baseline justify-between mb-1">
+                  <div className="flex flex-wrap gap-2 items-baseline justify-between mb-1">
                     <h3 className="text-white font-semibold text-base">{edu.institution}</h3>
-                    <span className="text-[#555] text-xs font-mono ml-4 flex-shrink-0">{edu.period}</span>
+                    <span className="text-[#919191] text-xs font-mono ml-4 flex-shrink-0">{edu.period}</span>
                   </div>
                   <p className="text-[#a0a0a0] text-sm">{degree}</p>
                 </div>
@@ -119,10 +118,10 @@ const ResumePage: NextPage<ResumePageProps> = ({ resume, contact }) => {
 
         {/* Skills */}
         <section>
-          <h2 className="text-xs font-semibold text-[#555] uppercase tracking-widest mb-8">{T.skills}</h2>
+          <h2 className="text-xs font-semibold text-[#919191] uppercase tracking-widest mb-8">{T.skills}</h2>
           <div className="space-y-6">
             <div>
-              <p className="text-[#555] text-xs uppercase tracking-wider mb-3">{T.technical}</p>
+              <p className="text-[#919191] text-xs uppercase tracking-wider mb-3">{T.technical}</p>
               <div className="flex flex-wrap gap-2">
                 {technical.map(s => (
                   <span key={s} className="bg-[#111] border border-[#222] text-[#a0a0a0] text-xs px-3 py-1.5 font-mono">{s}</span>
@@ -130,7 +129,7 @@ const ResumePage: NextPage<ResumePageProps> = ({ resume, contact }) => {
               </div>
             </div>
             <div>
-              <p className="text-[#555] text-xs uppercase tracking-wider mb-3">{T.languages}</p>
+              <p className="text-[#919191] text-xs uppercase tracking-wider mb-3">{T.languages}</p>
               <div className="flex flex-wrap gap-2">
                 {languages.map(s => (
                   <span key={s} className="bg-[#111] border border-[#222] text-[#a0a0a0] text-xs px-3 py-1.5 font-mono">{s}</span>

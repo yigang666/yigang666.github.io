@@ -15,7 +15,6 @@ const Contact: NextPage<ContactPageProps> = ({ contact }) => {
     { label: T.email, value: contact.email, href: `mailto:${contact.email}` },
     { label: 'LinkedIn', value: contact.linkedin.replace('https://', ''), href: contact.linkedin },
     { label: 'GitHub', value: contact.github.replace('https://', ''), href: contact.github },
-    { label: T.phone, value: contact.phone, href: null },
   ];
 
   return (
@@ -38,8 +37,8 @@ const Contact: NextPage<ContactPageProps> = ({ contact }) => {
 
         <div className="border-t border-[#1a1a1a]">
           {items.map(item => (
-            <div key={item.label} className="flex items-center justify-between py-5 border-b border-[#1a1a1a]">
-              <span className="text-[#555] text-sm w-24">{item.label}</span>
+            <div key={item.label} className="flex flex-wrap gap-3 items-center justify-between py-5 border-b border-[#1a1a1a]">
+              <span className="text-[#919191] text-sm w-24">{item.label}</span>
               {item.href ? (
                 <a
                   href={item.href}
