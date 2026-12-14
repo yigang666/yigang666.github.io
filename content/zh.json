@@ -30,9 +30,7 @@
     },
     "bosch": {
       "role": "Linux 开发工程师（实习）",
-      "bullets": [
-        "使用 Bash 和 Python 构建并维护 Debian 软件包，支持 Jenkins 自动化构建及 Jira 跟踪。"
-      ]
+      "bullets": []
     }
   },
   "education": {
