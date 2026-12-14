@@ -1,41 +1,55 @@
-# liyigang.org — Engineering Portfolio
+# liyigang.org | Engineering portfolio
 
-Bilingual portfolio for Yigang Li, a system engineer in Singapore with a software engineering background. Live: https://liyigang.org
+A bilingual static portfolio for Yigang Li, a Singapore-based system engineer with software engineering and infrastructure operations experience.
 
-## Production architecture
+**Website:** https://liyigang.org/ · [中文](https://liyigang.org/zh/) · [English CV](https://liyigang.org/resume.pdf)
 
-Next.js static export → GitHub Actions build → GitHub Pages; Cloudflare manages the custom domain and DNS. Docker, Nginx and Terraform are deliberately not part of this site; prior experiments remain in Git history. Cloudflare DNS is maintained separately.
+## Engineering overview
 
-## Language routes
+Next.js Pages Router exports HTML, CSS, JavaScript and static assets. GitHub Actions builds and validates the export, then publishes it through GitHub Pages. Cloudflare manages DNS for the custom domain. No application server, database, container runtime or Terraform-managed production DNS is required.
 
-English is the default at `/`, `/resume/`, `/projects/`, `/blog/`, `/contact/`. Chinese uses the corresponding `/zh/` paths. URLs determine language at build time; no browser preference overrides shared links.
+```mermaid
+flowchart LR
+  A[Shared JSON + locale copy + Markdown] --> B[Asset generator]
+  B --> C[Next.js static export]
+  A --> C
+  C --> D[CI checks]
+  D --> E[GitHub Pages]
+  F[Cloudflare DNS] --> E
+```
 
-## Updating content
+## Quick start
 
-- `content/profile.json`: shared identity, contact links, employment and education dates, certification, technologies, project links and article metadata.
-- `content/en.json`: English copy keyed by stable IDs.
-- `content/zh.json`: Chinese copy keyed by the same IDs.
-- `content/blog/<slug>.en.md`, `<slug>.zh.md`: optional independent translations. Legacy `<slug>.md` is Chinese.
+Use Node.js 20 and Python 3.12 to match the current CI configuration. From the repository root:
 
-Edit factual data once, edit translations separately, and run the build. Missing required translations for core pages fail the build. The blog supports single-language posts with explicit fallback notices.
-
-## Development
-
-```bash
-python3 -m venv .venv
+```sh
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r scripts/requirements-assets.txt
 python scripts/generate_portfolio_assets.py
 cd site/nextjs-terminal-site
 npm ci
 npm run dev
-npm run build
 ```
 
-The static export is `out/`. Pull requests run the build and export checks; pushes to main deploy the same build artifact and check the production URLs. CodeQL and npm audit run separately. Do not modify production DNS unless deliberately changing the domain.
+Open http://localhost:3000. For a production-like local preview, run `npm run build` then `python -m http.server 8000 --directory out`. Static export does not require `next start`.
 
-The CI build generates `resume.pdf`, `social.png` and `sitemap.xml` from the same content files before static export. No extra runtime service is required.
+## Maintenance handbook
 
-## Selected project cases
+| Document | Purpose |
+| --- | --- |
+| [USAGE](docs/USAGE.md) | 中文日常维护入口：本地运行、内容更新、发布检查 |
+| [Architecture](docs/architecture.md) | Components, boundaries and source-of-truth |
+| [Content](docs/content.md) | 双语履历、博客、项目、SEO 和 PDF |
+| [CI/CD](docs/cicd.md) | Build, review, release and rollback |
+| [Operations](docs/operations.md) | DNS, TLS, smoke checks and incident runbook |
+| [Security](docs/security.md) | Dependency review, security findings and exposure |
+| [Interview](docs/interview.md) | Explain the portfolio and its evidence |
+| [Learning](docs/LEARNING.md) | Improve the portfolio without inflating claims |
+| [Changelog](docs/changelog.md) | Material design and maintenance changes |
 
-The portfolio includes the actual DNS migration case, the initialised infrastructure lab repository, the roster planner, and Thought Engine. Project claims distinguish documented tests, planned work, and live deployments.
+## Content and generated files
+
+Shared facts: `content/profile.json`; localized copy: `content/en.json`, `content/zh.json`; articles: `content/blog/`. PDF layout: `scripts/resume_layout.py`. The generator creates the CV, social image and sitemap in the site's `public/` directory. Do not edit generated exports directly. Keep personal data limited to what is intended for public release.
+
+The public portfolio documents actual work, not planned achievements. Security scans run separately from release builds. See the security runbook for known dependency risk.

@@ -1,3 +1,3 @@
-# Project guidance
+# Repository maintenance guidance
 
-Keep this personal site a static Next.js project deployed with GitHub Pages. Maintain shared facts in content/profile.json and language-specific copy in content/en.json and content/zh.json. Regenerate static assets before local build. Do not introduce backend services or modify DNS as part of ordinary content work. Review and test changes through pull requests.
+Keep the site static and recruiter-focused. Read README.md and docs/USAGE.md first. Use the actual repository files as the source of truth. Update shared facts once, translated text in both languages, and regenerate assets. Never invent career experience, completed labs or metrics. Review and build before merging; do not bypass dependency conflicts or modify production DNS for unrelated content work. Maintain documentation alongside architecture changes. Keep user data and employer details private. Report the actual deployment and security scan status separately.
