@@ -5,10 +5,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from PIL import Image, ImageDraw, ImageFont
-from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import Paragraph, SimpleDocTemplate, KeepTogether
+from resume_layout import render_resume
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / 'content'
@@ -32,48 +29,7 @@ def period(fact):
 
 
 def resume():
-    doc = SimpleDocTemplate(str(PUBLIC / 'resume.pdf'), pagesize=A4,
-                            leftMargin=42, rightMargin=42, topMargin=34, bottomMargin=34,
-                            title=f'{p["name"]} - Resume', author=p['name'])
-    ink, accent = colors.HexColor('#18202B'), colors.HexColor('#166B58')
-    def style(name, size, leading, **kwargs):
-        return ParagraphStyle(name, fontName='Helvetica', fontSize=size, leading=leading,
-                              textColor=ink, **kwargs)
-    title = style('title', 24, 27, spaceAfter=3)
-    sub = style('sub', 12, 15, spaceAfter=5)
-    small = style('small', 9, 12, spaceAfter=7)
-    header = ParagraphStyle('header', fontName='Helvetica-Bold', fontSize=10.5, leading=13,
-                            textColor=accent, spaceBefore=9, spaceAfter=4)
-    body = style('body', 9.5, 12.5, spaceAfter=3)
-    role = style('role', 10, 13, spaceBefore=5, spaceAfter=2)
-    bullet = style('bullet', 9.5, 12.5, leftIndent=11, firstLineIndent=-9, spaceAfter=2)
-    flow = []
-    def add(text, sty):
-        flow.append(Paragraph(text, sty))
-    add(escape(p['name']), title)
-    add(escape(en['about']['role']), sub)
-    add(escape(f"{p['location']} | {p['contact']['email']} | liyigang.org"), small)
-    add('<link href="'+escape(p['contact']['linkedin'])+'">LinkedIn</link>  |  <link href="'+escape(p['contact']['github'])+'">GitHub</link>', small)
-    add('PROFILE', header)
-    add(escape(en['about']['bio']), body)
-    add('EXPERIENCE', header)
-    for f in p['experience']:
-        e = en['experience'][f['id']]
-        line = '<b>'+escape(e['role'])+' - '+escape(f['company'])+'</b>'
-        if period(f):
-            line += ' | '+escape(period(f))
-        block = [Paragraph(line, role)]
-        block += [Paragraph('- '+escape(text), bullet) for text in e['bullets']]
-        flow.append(KeepTogether(block))
-    add('EDUCATION & CERTIFICATIONS', header)
-    for f in p['education']:
-        add('<b>'+escape(en['education'][f['id']]['degree'])+'</b> | '+escape(f['institution'])+' | '+escape(period(f)), body)
-    for cert in p['certifications']:
-        add('<b>'+escape(cert['name'])+'</b>' + (' | <link href="'+escape(cert['url'])+'">Verify credential</link>' if cert.get('url') else ''), body)
-    add('TECHNICAL SKILLS', header)
-    for group, skills in p['skillGroups'].items():
-        add('<b>'+escape(en['skillLabels'][group])+':</b> '+escape(', '.join(skills)), body)
-    doc.build(flow)
+    render_resume(PUBLIC / 'resume.pdf', p, en, period)
 
 
 def social():
