@@ -30,7 +30,9 @@
     },
     "bosch": {
       "role": "Linux Developer (Internship)",
-      "bullets": []
+      "bullets": [
+        "Built and maintained Debian packages with Bash and Python; supported automated Jenkins builds and Jira tracking."
+      ]
     }
   },
   "education": {
