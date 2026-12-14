@@ -2,10 +2,11 @@ import Head from 'next/head';
 import Link from 'next/link';
 import type { GetStaticProps, NextPage } from 'next';
 import { parseContent, getContentPath, type BlogPost } from '../lib/parseContent';
+import { hasArticleLang } from '../lib/articles';
 import { useLang, t, localizedPath } from '../lib/i18n';
 
 interface BlogPageProps {
-  posts: BlogPost[];
+  posts: (BlogPost & { hasEnglish: boolean; hasChinese: boolean })[];
 }
 
 const Blog: NextPage<BlogPageProps> = ({ posts }) => {
@@ -26,6 +27,7 @@ const Blog: NextPage<BlogPageProps> = ({ posts }) => {
         <div className="space-y-0">
           {posts.map((post, i) => {
             const title = lang === 'zh' ? (post.title_zh || post.title) : post.title;
+            const translationMissing = post.hasBody && (lang === 'en' ? !post.hasEnglish : !post.hasChinese);
             const summary = lang === 'zh' ? (post.summary_zh || post.summary) : post.summary;
             return (
               <div key={i}>
@@ -41,6 +43,7 @@ const Blog: NextPage<BlogPageProps> = ({ posts }) => {
                     )}
                   </h2>
                   <p className="text-[#a0a0a0] text-sm leading-relaxed mb-4">{summary}</p>
+                  {translationMissing && <p className="text-[#919191] text-xs mb-3">{lang === 'en' ? 'Article in Chinese' : '英文文章'}</p>}
                   {post.hasBody && post.slug && (
                     <Link href={localizedPath(`/blog/${post.slug}/`,lang)} className="text-[#19c37d] text-sm hover:underline">
                       {T.read_full} →
@@ -64,7 +67,7 @@ const Blog: NextPage<BlogPageProps> = ({ posts }) => {
 
 export const getStaticProps: GetStaticProps<BlogPageProps> = async () => {
   const content = parseContent(getContentPath());
-  return { props: { posts: content.blog } };
+  return { props: { posts: content.blog.map(post => ({ ...post, hasEnglish: !!post.slug && hasArticleLang(post.slug, 'en'), hasChinese: !!post.slug && hasArticleLang(post.slug, 'zh') })) } };
 };
 
 export default Blog;
